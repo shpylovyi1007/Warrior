@@ -6,6 +6,8 @@
 #include "Warrior_BaseCharacter.h"
 #include "Warrior_HeroCharacter.generated.h"
 
+struct FInputActionValue;
+class UDataAsset_InputConfig;
 class UCameraComponent;
 class USpringArmComponent;
 
@@ -19,6 +21,7 @@ public:
 	
 	
 protected:
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void BeginPlay() override;
 
 private:
@@ -30,6 +33,17 @@ private:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
+	
+#pragma endregion
+	
+#pragma region Inputs
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Character Data", meta = (AllowPrivateAccess = "true"))
+	UDataAsset_InputConfig* InputConfigDataAsset;
+	
+	void InputMove(const FInputActionValue& InputActionValue);
+	void InputLook(const FInputActionValue& InputActionValue);
+	
 	
 #pragma endregion
 };
