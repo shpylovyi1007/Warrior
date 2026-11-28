@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "Warrior_BaseCharacter.h"
 #include "Warrior_HeroCharacter.generated.h"
 
@@ -52,6 +53,9 @@ private:
 	
 	void InputMove(const FInputActionValue& InputActionValue);
 	void InputLook(const FInputActionValue& InputActionValue);
+	
+	void Input_AbilityPressed(FGameplayTag InInputTag);
+	void Input_AbilityReleased(FGameplayTag InInputTag);
 	
 	
 #pragma endregion

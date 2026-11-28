@@ -71,6 +71,8 @@ void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerIn
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Move, ETriggerEvent::Triggered, this, &ThisClass::InputMove);
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Look, ETriggerEvent::Triggered, this, &ThisClass::InputLook);
 
+	Warrior_InputComponent->BindAbilityInputAction(InputConfigDataAsset, this, &ThisClass::Input_AbilityPressed, &AWarrior_HeroCharacter::Input_AbilityReleased);
+	
 }
 
 void AWarrior_HeroCharacter::BeginPlay()
@@ -108,6 +110,16 @@ void AWarrior_HeroCharacter::InputLook(const FInputActionValue& InputActionValue
 	{
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AWarrior_HeroCharacter::Input_AbilityPressed(FGameplayTag InInputTag)
+{
+	WarriorAbilitySystemComponent->OnAbilityInputPressed(InInputTag);
+}
+
+void AWarrior_HeroCharacter::Input_AbilityReleased(FGameplayTag InInputTag)
+{
+	WarriorAbilitySystemComponent->OnAbilityInputReleased(InInputTag);
 }
 
 
