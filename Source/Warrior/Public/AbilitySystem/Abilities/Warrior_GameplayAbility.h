@@ -7,6 +7,9 @@
 #include "Warrior_GameplayAbility.generated.h"
 
 
+class UWarrior_AbilitySystemComponent;
+class UPawnCombatComponent;
+
 UENUM(BlueprintType)
 enum class EWarriorAbilityActivationPolicy : uint8
 {
@@ -31,4 +34,10 @@ public:
 protected:
 	UPROPERTY(EditDefaultsOnly, Category = "WarriorAbility")
 	EWarriorAbilityActivationPolicy AbilityActivationPolicy = EWarriorAbilityActivationPolicy::OnTriggered;
+	
+	UFUNCTION(BlueprintPure, Category = "WarriorAbility")
+	UPawnCombatComponent* GetPawnCombatComponentFromActorInfo() const;
+	
+	UFUNCTION(BlueprintPure, Category = "WarriorAbility")
+	UWarrior_AbilitySystemComponent* GetWarriorAbilitySystemComponentFromActorInfo() const;
 };

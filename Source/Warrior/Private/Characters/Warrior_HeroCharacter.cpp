@@ -9,6 +9,7 @@
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/Combat/HeroCombatComponent.h"
 #include "Components/Input/Warrior_InputComponent.h"
 #include "DataAssets/Input/DataAsset_InputConfig.h"
 #include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
@@ -40,6 +41,8 @@ AWarrior_HeroCharacter::AWarrior_HeroCharacter()
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.f, 0.0f);
 	GetCharacterMovement()->MaxWalkSpeed = 400.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
+	
+	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>("HeroCombatComponent");
 }
 
 void AWarrior_HeroCharacter::PossessedBy(AController* NewController)

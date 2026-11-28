@@ -4,6 +4,8 @@
 #include "AbilitySystem/Abilities/Warrior_GameplayAbility.h"
 
 #include "AbilitySystemComponent.h"
+#include "AbilitySystem/Warrior_AbilitySystemComponent.h"
+#include "Components/Combat/PawnCombatComponent.h"
 
 void UWarrior_GameplayAbility::OnGiveAbility(const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilitySpec& Spec)
 {
@@ -31,4 +33,14 @@ void UWarrior_GameplayAbility::EndAbility(const FGameplayAbilitySpecHandle Handl
 			ActorInfo->AbilitySystemComponent->ClearAbility(Handle);
 		}
 	}
+}
+
+UPawnCombatComponent* UWarrior_GameplayAbility::GetPawnCombatComponentFromActorInfo() const
+{
+	return GetAvatarActorFromActorInfo()->FindComponentByClass<UPawnCombatComponent>();
+}
+
+UWarrior_AbilitySystemComponent* UWarrior_GameplayAbility::GetWarriorAbilitySystemComponentFromActorInfo() const
+{
+	return Cast<UWarrior_AbilitySystemComponent>(CurrentActorInfo->AbilitySystemComponent);
 }
