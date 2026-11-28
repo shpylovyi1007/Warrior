@@ -19,6 +19,9 @@ class WARRIOR_API AWarrior_HeroCharacter : public AWarrior_BaseCharacter
 public:
 	AWarrior_HeroCharacter();
 	
+	//~ Begin APawn Interface.
+	virtual void PossessedBy(AController* NewController) override;
+	//~ End APawn Interface
 	
 protected:
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;

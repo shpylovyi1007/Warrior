@@ -6,10 +6,12 @@
 #include "EnhancedInputSubsystems.h"
 #include "WarriorDebugHelper.h"
 #include "Warrior_GameplayTags.h"
+#include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/Input/Warrior_InputComponent.h"
 #include "DataAssets/Input/DataAsset_InputConfig.h"
+#include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 
@@ -40,9 +42,22 @@ AWarrior_HeroCharacter::AWarrior_HeroCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 }
 
+void AWarrior_HeroCharacter::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	
+	if (!CharacterStartUpData.IsNull())
+	{
+		if (UDataAsset_StartUpDataBase* LoadedData = CharacterStartUpData.LoadSynchronous())
+		{
+			LoadedData->GiveToAbilitySystemComponent(WarriorAbilitySystemComponent);
+		}
+	}
+}
+
 void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
-	checkf(InputConfigDataAsset, TEXT("Forgot to assing a valid data asset as input config"));
+	checkf(InputConfigDataAsset, TEXT("Forgot to assign a valid data asset as input config"));
 	ULocalPlayer* LocalPlayer = GetController<APlayerController>()->GetLocalPlayer(); 
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(LocalPlayer);
 	
@@ -59,7 +74,6 @@ void AWarrior_HeroCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	Debug::Print(TEXT("Working"));
 }
 
 void AWarrior_HeroCharacter::InputMove(const FInputActionValue& InputActionValue)
