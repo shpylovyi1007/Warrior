@@ -3,26 +3,10 @@
 
 #include "Components/Combat/HeroCombatComponent.h"
 
+#include "Items/Weapons/Warrior_HeroWeapon.h"
 
-UHeroCombatComponent::UHeroCombatComponent()
+
+AWarrior_HeroWeapon* UHeroCombatComponent::GetHeroCarriedWeaponByTag(FGameplayTag InWeaponTag)
 {
-	PrimaryComponentTick.bCanEverTick = true;
-
+	return Cast<AWarrior_HeroWeapon>(GetCharacterCarriedWeaponByTag(InWeaponTag));
 }
-
-
-void UHeroCombatComponent::BeginPlay()
-{
-	Super::BeginPlay();
-
-	
-}
-
-
-void UHeroCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType,
-                                         FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-
-}
-

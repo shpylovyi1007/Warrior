@@ -7,18 +7,14 @@
 #include "HeroCombatComponent.generated.h"
 
 
-UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+class AWarrior_HeroWeapon;
+
+UCLASS()
 class WARRIOR_API UHeroCombatComponent : public UPawnCombatComponent
 {
 	GENERATED_BODY()
 
 public:
-	UHeroCombatComponent();
-
-protected:
-	virtual void BeginPlay() override;
-
-public:
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
-	                           FActorComponentTickFunction* ThisTickFunction) override;
+	UFUNCTION(BlueprintPure, Category = "Warrior|Combat")
+	AWarrior_HeroWeapon* GetHeroCarriedWeaponByTag(FGameplayTag InWeaponTag);
 };
