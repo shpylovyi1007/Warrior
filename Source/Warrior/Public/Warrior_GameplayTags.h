@@ -14,6 +14,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_LightAttack_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_HeavyAttack_Sword)
 	
+	
 	/** Player Tags **/
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Equip_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Unequip_Sword)
@@ -26,6 +27,10 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Unequip_Sword)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_JumpToFinisher)
+	
+	
+	/** Player Tags **/
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Weapon)
 }
 
 

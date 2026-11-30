@@ -2,7 +2,7 @@
 
 
 #include "DataAssets/StartUpData/DataAsset_HeroStartUpData.h"
-#include "AbilitySystem/Abilities/Warrior_GameplayAbility.h"
+#include "AbilitySystem/Abilities/Warrior_HeroGameplayAbility.h"
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 
 
@@ -10,7 +10,7 @@ void UDataAsset_HeroStartUpData::GiveToAbilitySystemComponent(UWarrior_AbilitySy
 {
 	Super::GiveToAbilitySystemComponent(InWarriorASC, ApplyLevel);
 	
-	for ( const auto& AbilitySet : HeroStartUpAbilitySets)
+	for ( const FWarriorHeroAbilitySet& AbilitySet : HeroStartUpAbilitySets)
 	{
 		if (!AbilitySet.IsValid()) continue;
 		 

@@ -4,7 +4,6 @@
 #include "AbilitySystem/Abilities/Warrior_HeroGameplayAbility.h"
 
 #include "Characters/Warrior_HeroCharacter.h"
-#include "Components/Combat/HeroCombatComponent.h"
 #include "Controllers/Warrior_HeroController.h"
 
 AWarrior_HeroCharacter* UWarrior_HeroGameplayAbility::GetHeroCharacterFromActorInfo()

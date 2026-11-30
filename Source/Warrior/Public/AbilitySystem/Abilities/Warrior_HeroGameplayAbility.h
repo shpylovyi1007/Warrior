@@ -18,13 +18,13 @@ class WARRIOR_API UWarrior_HeroGameplayAbility : public UWarrior_GameplayAbility
 	GENERATED_BODY()
 	
 public:
-	UFUNCTION(BlueprintPure, Category = "WarriorAbility")
+	UFUNCTION(BlueprintPure, Category = "Warrior|Ability")
 	AWarrior_HeroCharacter* GetHeroCharacterFromActorInfo();
 	
-	UFUNCTION(BlueprintPure, Category = "WarriorAbility")
+	UFUNCTION(BlueprintPure, Category = "Warrior|Ability")
 	AWarrior_HeroController* GetHeroControllerFromActorInfo();
 	
-	UFUNCTION(BlueprintPure, Category = "WarriorAbility")
+	UFUNCTION(BlueprintPure, Category = "Warrior|Ability")
 	UHeroCombatComponent* GetHeroCombatComponentFromActorInfo();
 	
 private:
