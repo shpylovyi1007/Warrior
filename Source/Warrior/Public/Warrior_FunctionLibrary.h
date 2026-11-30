@@ -1,0 +1,38 @@
+// Yevhenii Shpylovyi All Rights Reserved
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
+#include "Warrior_FunctionLibrary.generated.h"
+
+UENUM()
+enum class EWarriorConfirmType : uint8
+{
+	Yes,
+	No
+};
+
+class UWarrior_AbilitySystemComponent;
+/**
+ * 
+ */
+UCLASS()
+class WARRIOR_API UWarrior_FunctionLibrary : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+	
+public:
+	static UWarrior_AbilitySystemComponent* NativeGetWarriorASCFromActor(AActor* InActor);
+	
+	static bool NativeDoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck);
+	
+	UFUNCTION(BlueprintCallable, Category = "Warrior|FunctionLibrary")
+	static void AddGameplayTagToActorIfNone(AActor* InActor, FGameplayTag TagToAdd);
+	
+	UFUNCTION(BlueprintCallable, Category = "Warrior|FunctionLibrary")
+	static void RemoveGameplayTagToActorIfFound(AActor* InActor, FGameplayTag TagToRemove);
+	
+	UFUNCTION(BlueprintCallable, Category = "Warrior|FunctionLibrary", meta = (DisplayName = "DoesActorHaveTag", ExpandEnumAsExecs = "OutConfirmType"))
+	static void BP_DoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck, EWarriorConfirmType& OutConfirmType);
+};
