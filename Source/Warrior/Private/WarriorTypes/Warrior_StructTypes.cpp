@@ -2,7 +2,7 @@
 
 
 #include "WarriorTypes/Warrior_StructTypes.h"
-#include "AbilitySystem/Abilities/Warrior_GameplayAbility.h"
+#include "AbilitySystem/Abilities/Warrior_HeroGameplayAbility.h"
 
 
 bool FWarriorHeroAbilitySet::IsValid() const

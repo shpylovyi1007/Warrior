@@ -5,7 +5,7 @@
 #include "Warrior_StructTypes.generated.h"
 
 class UInputMappingContext;
-class UWarrior_GameplayAbility;
+class UWarrior_HeroGameplayAbility;
 class UWarrior_HeroLinkedAnimLayer;
 
 
@@ -18,7 +18,7 @@ struct FWarriorHeroAbilitySet
 	FGameplayTag InputTag;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TSubclassOf<UWarrior_GameplayAbility> AbilityToGrant;
+	TSubclassOf<UWarrior_HeroGameplayAbility> AbilityToGrant;
 	
 	bool IsValid() const;
 };
