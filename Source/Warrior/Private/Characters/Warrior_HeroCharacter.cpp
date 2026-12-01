@@ -58,6 +58,11 @@ void AWarrior_HeroCharacter::PossessedBy(AController* NewController)
 	}
 }
 
+UPawnCombatComponent* AWarrior_HeroCharacter::GetPawnCombatComponent() const
+{
+	return HeroCombatComponent;
+}
+
 void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	checkf(InputConfigDataAsset, TEXT("Forgot to assign a valid data asset as input config"));

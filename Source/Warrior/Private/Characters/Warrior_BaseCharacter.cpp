@@ -34,5 +34,10 @@ void AWarrior_BaseCharacter::PossessedBy(AController* NewController)
 	}
 }
 
+UPawnCombatComponent* AWarrior_BaseCharacter::GetPawnCombatComponent() const
+{
+	return nullptr;
+}
+
  
 

@@ -28,9 +28,18 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_JumpToFinisher)
 	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Heavy)
 	
-	/** Player Tags **/
+	
+	/** Enemy Tags **/
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Weapon)
+	
+	
+	/** Shared Tags **/
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Event_MeleeHit)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_SetByCaller_BaseDamage)
+
 }
 
 

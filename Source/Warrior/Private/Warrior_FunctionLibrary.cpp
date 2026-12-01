@@ -5,6 +5,8 @@
 
 #include "AbilitySystemBlueprintLibrary.h"
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
+#include "Components/Combat/PawnCombatComponent.h"
+#include "Interfaces/PawnCombatInterface.h"
 
 UWarrior_AbilitySystemComponent* UWarrior_FunctionLibrary::NativeGetWarriorASCFromActor(AActor* InActor)
 {
@@ -41,6 +43,23 @@ void UWarrior_FunctionLibrary::RemoveGameplayTagToActorIfFound(AActor* InActor, 
 void UWarrior_FunctionLibrary::BP_DoesActorHaveTag(AActor* InActor, FGameplayTag TagToCheck, EWarriorConfirmType& OutConfirmType)
 {
 	OutConfirmType = NativeDoesActorHaveTag(InActor, TagToCheck) ? EWarriorConfirmType::Yes : EWarriorConfirmType::No;
+}
+
+UPawnCombatComponent* UWarrior_FunctionLibrary::NativeGetPawnCombatComponentFromActor(AActor* InActor)
+{
+	if (IPawnCombatInterface* PawnCombatInterface = Cast<IPawnCombatInterface>(InActor))
+	{
+		return PawnCombatInterface->GetPawnCombatComponent();
+	}
+	
+	return nullptr;
+}
+
+UPawnCombatComponent* UWarrior_FunctionLibrary::BP_GetPawnCombatComponentFromActor(AActor* InActor, EWarriorValidType& OutValidType)
+{
+	UPawnCombatComponent* CombatComponent = NativeGetPawnCombatComponentFromActor(InActor);
+	OutValidType = CombatComponent ? EWarriorValidType::Valid : EWarriorValidType::Invalid;
+	return CombatComponent;
 }
 
 

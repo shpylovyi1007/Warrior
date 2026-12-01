@@ -1,7 +1,9 @@
 // Yevhenii Shpylovyi All Rights Reserved
 
 #pragma once
+
 #include "GameplayTagContainer.h"
+#include "ScalableFloat.h"
 #include "Warrior_StructTypes.generated.h"
 
 class UInputMappingContext;
@@ -37,6 +39,10 @@ struct FWarriorHeroWeaponData
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (TitleProperty = "InputTag"))
 	TArray<FWarriorHeroAbilitySet> DefaultWeaponAbilities; 
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FScalableFloat WeaponBaseDamage;
+	
 	
 };
 

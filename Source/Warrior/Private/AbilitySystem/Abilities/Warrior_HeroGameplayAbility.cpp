@@ -3,6 +3,8 @@
 
 #include "AbilitySystem/Abilities/Warrior_HeroGameplayAbility.h"
 
+#include "Warrior_GameplayTags.h"
+#include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "Characters/Warrior_HeroCharacter.h"
 #include "Controllers/Warrior_HeroController.h"
 
@@ -29,4 +31,24 @@ AWarrior_HeroController* UWarrior_HeroGameplayAbility::GetHeroControllerFromActo
 UHeroCombatComponent* UWarrior_HeroGameplayAbility::GetHeroCombatComponentFromActorInfo()
 {
 	return GetHeroCharacterFromActorInfo()->GetHeroCombatComponent();
+}
+
+FGameplayEffectSpecHandle UWarrior_HeroGameplayAbility::MakeHeroDamageEffectSpecHandle(
+	TSubclassOf<UGameplayEffect> EffectClass, float InWeaponBaseDamage, FGameplayTag InCurrentAttackTypeTag, int32 InUsedComboCount)
+{
+	if (!IsValid(EffectClass)) return nullptr;
+	
+	FGameplayEffectContextHandle ContextHandle = GetWarriorAbilitySystemComponentFromActorInfo()->MakeEffectContext();
+	ContextHandle.SetAbility(this);
+	ContextHandle.AddSourceObject(GetAvatarActorFromActorInfo());
+	ContextHandle.AddInstigator(GetAvatarActorFromActorInfo(),GetAvatarActorFromActorInfo());
+	
+	FGameplayEffectSpecHandle EffectSpecHandle = GetWarriorAbilitySystemComponentFromActorInfo()->MakeOutgoingSpec(EffectClass, GetAbilityLevel(), ContextHandle);
+	EffectSpecHandle.Data->SetSetByCallerMagnitude(WarriorGameplayTags::Shared_SetByCaller_BaseDamage, InWeaponBaseDamage);
+	
+	if (InCurrentAttackTypeTag.IsValid())
+	{
+		EffectSpecHandle.Data->SetSetByCallerMagnitude(InCurrentAttackTypeTag, InUsedComboCount);
+	}
+	return EffectSpecHandle;
 }
