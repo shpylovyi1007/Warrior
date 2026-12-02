@@ -26,6 +26,8 @@ class WARRIOR_API UWarrior_AttributeSet : public UAttributeSet
 public:
 	UWarrior_AttributeSet();
 	
+	virtual void PostGameplayEffectExecute(const FGameplayEffectModCallbackData& Data) override;
+	
 	UPROPERTY(BlueprintReadOnly, Category = "Health")
 	FGameplayAttributeData CurrentHealth;
 	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, CurrentHealth)
@@ -42,13 +44,17 @@ public:
 	FGameplayAttributeData MaxRage;
 	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, MaxRage)
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Rage")
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
 	FGameplayAttributeData AttackPower;
 	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, AttackPower)
 	
-	UPROPERTY(BlueprintReadOnly, Category = "Rage")
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
 	FGameplayAttributeData DefensePower;
 	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, DefensePower)
+	
+	UPROPERTY(BlueprintReadOnly, Category = "Damage")
+	FGameplayAttributeData DamageTaken;
+	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, DamageTaken)
 	
 };
 
