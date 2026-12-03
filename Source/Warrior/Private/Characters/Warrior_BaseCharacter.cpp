@@ -39,5 +39,10 @@ UPawnCombatComponent* AWarrior_BaseCharacter::GetPawnCombatComponent() const
 	return nullptr;
 }
 
+UPawnUIComponent* AWarrior_BaseCharacter::GetPawnUIComponent() const
+{
+	return nullptr;
+}
+
  
 

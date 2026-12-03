@@ -11,6 +11,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/Combat/HeroCombatComponent.h"
 #include "Components/Input/Warrior_InputComponent.h"
+#include "Components/UI/HeroUIComponent.h"
 #include "DataAssets/Input/DataAsset_InputConfig.h"
 #include "DataAssets/StartUpData/DataAsset_StartUpDataBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -43,6 +44,7 @@ AWarrior_HeroCharacter::AWarrior_HeroCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
 	
 	HeroCombatComponent = CreateDefaultSubobject<UHeroCombatComponent>("HeroCombatComponent");
+	HeroUIComponent = CreateDefaultSubobject<UHeroUIComponent>("HeroUIComponent");
 }
 
 void AWarrior_HeroCharacter::PossessedBy(AController* NewController)
@@ -61,6 +63,16 @@ void AWarrior_HeroCharacter::PossessedBy(AController* NewController)
 UPawnCombatComponent* AWarrior_HeroCharacter::GetPawnCombatComponent() const
 {
 	return HeroCombatComponent;
+}
+
+UPawnUIComponent* AWarrior_HeroCharacter::GetPawnUIComponent() const
+{
+	return HeroUIComponent;
+}
+
+UHeroUIComponent* AWarrior_HeroCharacter::GetHeroUIComponent() const
+{
+	return HeroUIComponent;
 }
 
 void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

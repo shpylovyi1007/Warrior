@@ -16,7 +16,9 @@ GAMEPLAYATTRIBUTE_PROPERTY_GETTER(ClassName, PropertyName) \
 GAMEPLAYATTRIBUTE_VALUE_GETTER(PropertyName) \
 GAMEPLAYATTRIBUTE_VALUE_SETTER(PropertyName) \
 GAMEPLAYATTRIBUTE_VALUE_INITTER(PropertyName)
- 
+
+
+class IPawnUIInterface;
 
 UCLASS()
 class WARRIOR_API UWarrior_AttributeSet : public UAttributeSet
@@ -56,6 +58,9 @@ public:
 	FGameplayAttributeData DamageTaken;
 	ATTRIBUTE_ACCESSORS(UWarrior_AttributeSet, DamageTaken)
 	
+	
+private:
+	TWeakInterfacePtr<IPawnUIInterface> CachedPawnUIInterface;
 };
 
 
