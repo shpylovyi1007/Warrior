@@ -38,6 +38,8 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Ability_Melee)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Ability_Ranged)
 	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Status_Strafing)
+	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Weapon)
 	
 	

@@ -17,7 +17,9 @@ public class Warrior : ModuleRules
 			"GameplayTags",
 			"EnhancedInput",
 			"GameplayTasks",
-			"GameplayAbilities"
+			"GameplayAbilities", 
+			"AIModule",
+			"AnimGraphRuntime"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });

@@ -65,7 +65,6 @@ void UWarrior_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCa
 			NewCurrentHealth
 		);
 
-		Debug::Print(DebugString,FColor::Green);
 		PawnUIComponent->OnCurrentHealthChange.Broadcast(GetCurrentHealth()/GetMaxHealth());
 		
 		if (GetCurrentHealth() == 0.f)
