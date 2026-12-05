@@ -9,6 +9,7 @@
 #include "Interfaces/PawnUIInterface.h"
 #include "Warrior_BaseCharacter.generated.h"
 
+class UMotionWarpingComponent;
 class UDataAsset_StartUpDataBase;
 class UWarrior_AttributeSet;
 class UWarrior_AbilitySystemComponent;
@@ -46,6 +47,9 @@ protected:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "CharacterData")
 	TSoftObjectPtr<UDataAsset_StartUpDataBase> CharacterStartUpData;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "MotionWarping")
+	UMotionWarpingComponent* MotionWarpingComponent;
 	
 public:
 	FORCEINLINE UWarrior_AbilitySystemComponent* GetWarriorAbilitySystemComponent() const { return WarriorAbilitySystemComponent; }

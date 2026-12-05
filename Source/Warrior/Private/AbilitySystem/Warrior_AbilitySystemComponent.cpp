@@ -2,7 +2,7 @@
 
 
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
-#include "AbilitySystem/Abilities/Warrior_GameplayAbility.h"
+#include "AbilitySystem/Abilities/Warrior_HeroGameplayAbility.h"
 
 void UWarrior_AbilitySystemComponent::OnAbilityInputPressed(const FGameplayTag& InInputTag)
 {
@@ -48,6 +48,27 @@ void UWarrior_AbilitySystemComponent::RemoveGrantedHeroWeaponAbilities(TArray<FG
 			ClearAbility(SpecHandle);
 		}
 	}
-	
 	InSpecHandlesToRemove.Empty();
+}
+
+bool UWarrior_AbilitySystemComponent::TryActivateAbilityByTag(FGameplayTag AbilityTag)
+{
+	check(AbilityTag.IsValid());
+	
+	TArray<FGameplayAbilitySpec*> FoundAbilitySpecs;
+	GetActivatableGameplayAbilitySpecsByAllMatchingTags(AbilityTag.GetSingleTagContainer(), FoundAbilitySpecs);
+	
+	if (!FoundAbilitySpecs.IsEmpty())
+	{
+		const int32 RandomAbilityIndex = FMath::RandRange(0, FoundAbilitySpecs.Num() - 1);
+		FGameplayAbilitySpec* FoundAbilitySpec = FoundAbilitySpecs[RandomAbilityIndex];
+		check(FoundAbilitySpec);
+		
+		if (!FoundAbilitySpec->IsActive())
+		{
+			return TryActivateAbility(FoundAbilitySpec->Handle);
+		}
+	}
+	
+	return false;
 }

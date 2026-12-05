@@ -36,7 +36,7 @@ UHeroCombatComponent* UWarrior_HeroGameplayAbility::GetHeroCombatComponentFromAc
 FGameplayEffectSpecHandle UWarrior_HeroGameplayAbility::MakeHeroDamageEffectSpecHandle(
 	TSubclassOf<UGameplayEffect> EffectClass, float InWeaponBaseDamage, FGameplayTag InCurrentAttackTypeTag, int32 InUsedComboCount)
 {
-	if (!IsValid(EffectClass)) return nullptr;
+	if (!IsValid(EffectClass)) return FGameplayEffectSpecHandle();
 	
 	FGameplayEffectContextHandle ContextHandle = GetWarriorAbilitySystemComponentFromActorInfo()->MakeEffectContext();
 	ContextHandle.SetAbility(this);

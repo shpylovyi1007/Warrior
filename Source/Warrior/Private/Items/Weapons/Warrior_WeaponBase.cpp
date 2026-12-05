@@ -4,6 +4,7 @@
 #include "Items/Weapons/Warrior_WeaponBase.h"
 
 #include "WarriorDebugHelper.h"
+#include "Warrior_FunctionLibrary.h"
 #include "Components/BoxComponent.h"
 
 AWarrior_WeaponBase::AWarrior_WeaponBase()
@@ -31,7 +32,7 @@ void AWarrior_WeaponBase::OnCollisionBoxBeginOverlap(UPrimitiveComponent* Overla
 	
 	if (APawn* HitPawn = Cast<APawn>(OtherActor))
 	{
-		if (WeaponOwningPawn != HitPawn)
+		if (UWarrior_FunctionLibrary::IsTargetPawnHostile(WeaponOwningPawn, HitPawn))
 		{
 			OnWeaponHitTarget.ExecuteIfBound(OtherActor);
 		}
@@ -42,12 +43,11 @@ void AWarrior_WeaponBase::OnCollisionBoxEndOverlap(UPrimitiveComponent* Overlapp
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
 	APawn* WeaponOwningPawn = GetInstigator<APawn>();
-	
 	checkf(WeaponOwningPawn, TEXT("Weapon owner not valid"));
 	
 	if (APawn* HitPawn = Cast<APawn>(OtherActor))
 	{
-		if (WeaponOwningPawn != HitPawn)
+		if (UWarrior_FunctionLibrary::IsTargetPawnHostile(WeaponOwningPawn, HitPawn))
 		{
 			OnWeaponPulledFromTarget.ExecuteIfBound(OtherActor);
 		}

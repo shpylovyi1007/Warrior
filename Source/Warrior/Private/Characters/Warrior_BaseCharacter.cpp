@@ -3,6 +3,7 @@
 
 #include "Characters/Warrior_BaseCharacter.h"
 
+#include "MotionWarpingComponent.h"
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "AbilitySystem/Warrior_AttributeSet.h"
 
@@ -15,6 +16,7 @@ AWarrior_BaseCharacter::AWarrior_BaseCharacter()
 	
 	WarriorAbilitySystemComponent = CreateDefaultSubobject<UWarrior_AbilitySystemComponent>("AbilitySystemComponent");
 	WarriorAttributeSet = CreateDefaultSubobject<UWarrior_AttributeSet>("AttributeSet");
+	MotionWarpingComponent = CreateDefaultSubobject<UMotionWarpingComponent>("MotionWarpingComponent");
 }
 
 UAbilitySystemComponent* AWarrior_BaseCharacter::GetAbilitySystemComponent() const
