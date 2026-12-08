@@ -5,9 +5,11 @@
 
 #include "AbilitySystemBlueprintLibrary.h"
 #include "GenericTeamAgentInterface.h"
+#include "Warrior_GameplayTags.h"
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "Components/Combat/PawnCombatComponent.h"
 #include "Interfaces/PawnCombatInterface.h"
+#include "Kismet/KismetMathLibrary.h"
 
 UWarrior_AbilitySystemComponent* UWarrior_FunctionLibrary::NativeGetWarriorASCFromActor(AActor* InActor)
 {
@@ -31,7 +33,7 @@ void UWarrior_FunctionLibrary::AddGameplayTagToActorIfNone(AActor* InActor, FGam
 	}
 }
 
-void UWarrior_FunctionLibrary::RemoveGameplayTagToActorIfFound(AActor* InActor, FGameplayTag TagToRemove)
+void UWarrior_FunctionLibrary::RemoveGameplayTagFromActorIfFound(AActor* InActor, FGameplayTag TagToRemove)
 {
 	UWarrior_AbilitySystemComponent* ASC = NativeGetWarriorASCFromActor(InActor);
 	
@@ -75,6 +77,55 @@ bool UWarrior_FunctionLibrary::IsTargetPawnHostile(APawn* QueryPawn, APawn* Targ
 		return QueryTeamAgent->GetGenericTeamId() != TargetTeamAgent->GetGenericTeamId();
 	}
 	return false;
+}
+
+float UWarrior_FunctionLibrary::GetScalableFloatValueAtLevel(const FScalableFloat& InScalableFloat, float InLevel)
+{
+	return InScalableFloat.GetValueAtLevel(InLevel);
+}
+
+FGameplayTag UWarrior_FunctionLibrary::ComputeHitReactDirectionTag(AActor* InAttacker, AActor* InVictim, float& OutAngleDifference)
+{
+	check(InAttacker && InVictim);
+	
+	const FVector VictimForward = InVictim->GetActorForwardVector();
+	const FVector VictimToAttackerNormalized = (InAttacker->GetActorLocation() - InVictim->GetActorLocation()).GetSafeNormal2D();
+	
+	const float DotResult = FMath::Clamp(FVector::DotProduct(VictimForward, VictimToAttackerNormalized), -1.f, 1.f);
+	OutAngleDifference = UKismetMathLibrary::DegAcos(DotResult);
+	
+	const FVector CrossResult = FVector::CrossProduct(VictimForward, VictimToAttackerNormalized);
+	if (CrossResult.Z < 0.f)
+	{
+		OutAngleDifference *= -1.f;
+	}
+	
+	if (OutAngleDifference >= -45.f && OutAngleDifference <= 45.f)
+	{
+		return WarriorGameplayTags::Shared_Status_HitReact_Front;
+	}
+	else if (OutAngleDifference < -45.f && OutAngleDifference >= -135.f)
+	{
+		return WarriorGameplayTags::Shared_Status_HitReact_Left;
+	}
+	else if (OutAngleDifference < -135.f || OutAngleDifference > 135.f)
+	{
+		return WarriorGameplayTags::Shared_Status_HitReact_Back;
+	}
+	else if (OutAngleDifference > 45.f && OutAngleDifference <= 135.f)
+	{
+		return WarriorGameplayTags::Shared_Status_HitReact_Right;
+	}
+	
+	return WarriorGameplayTags::Shared_Status_HitReact_Front;
+}
+
+bool UWarrior_FunctionLibrary::IsValidBlock(AActor* InAttacker, AActor* InDefender)
+{
+	check(InAttacker && InDefender);
+	
+	const float DotResult = FVector::DotProduct(InAttacker->GetActorForwardVector(), InDefender->GetActorForwardVector());
+	return DotResult < 0.f;
 }
 
 

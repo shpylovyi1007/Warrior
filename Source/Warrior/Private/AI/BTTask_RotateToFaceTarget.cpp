@@ -10,7 +10,7 @@
 UBTTask_RotateToFaceTarget::UBTTask_RotateToFaceTarget()
 {
 	NodeName = "Native Rotate to Face Target Actor";
-	AnglePrecision = 10.f;
+	AnglePrecision = 30.f;
 	RotationInterpSpeed = 7.f;
 	
 	bNotifyTick = true;
