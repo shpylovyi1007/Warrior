@@ -64,11 +64,14 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Character Data", meta = (AllowPrivateAccess = "true"))
 	UDataAsset_InputConfig* InputConfigDataAsset;
 	
+	float LastSwitchTargetTime = 0.f;
+	UPROPERTY(EditDefaultsOnly)
+	float SwitchTargetCooldown = 0.15f;
+	
 	void InputMove(const FInputActionValue& InputActionValue);
 	void InputLook(const FInputActionValue& InputActionValue);
 	
 	void InputSwitchTargetTriggered(const FInputActionValue& InputActionValue);
-	void InputSwitchTargetCompleted(const FInputActionValue& InputActionValue);
 	
 	FVector2D SwitchDirection;
 	

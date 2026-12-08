@@ -42,6 +42,7 @@ private:
 	void CancelTargetLockAbility();
 	void CleanUp();
 	void ResetTargetLockMovement();
+	AActor* GetFarthestAngleTargetFromActors(const TArray<AActor*>& InActors);
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Target Lock")
 	float TraceBoxDistance = 5000.f;

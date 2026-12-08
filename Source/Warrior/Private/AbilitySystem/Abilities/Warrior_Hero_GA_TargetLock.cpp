@@ -68,23 +68,52 @@ void UWarrior_Hero_GA_TargetLock::OnTargetLockTick(float DeltaTime)
 	}
 }
 
+AActor* UWarrior_Hero_GA_TargetLock::GetFarthestAngleTargetFromActors(const TArray<AActor*>& InActors)
+{
+	if (!TargetLockedActor) return nullptr;
+
+	const FVector PlayerLocation = GetHeroCharacterFromActorInfo()->GetActorLocation();
+	const FVector ToTarget = (TargetLockedActor->GetActorLocation() - PlayerLocation).GetSafeNormal2D();
+
+	AActor* FarthestActor = nullptr;
+	float MaxAngle = -1.f;
+
+	for (AActor* Actor : InActors)
+	{
+		if (!Actor) continue;
+
+		const FVector ToActor = (Actor->GetActorLocation() - PlayerLocation).GetSafeNormal2D();
+		const float Angle = FMath::Acos(FMath::Clamp(FVector::DotProduct(ToTarget, ToActor), -1.f, 1.f));
+
+		if (Angle > MaxAngle)
+		{
+			MaxAngle = Angle;
+			FarthestActor = Actor;
+		}
+	}
+
+	return FarthestActor;
+}
+
+
 void UWarrior_Hero_GA_TargetLock::SwitchTarget(const FGameplayTag& InSwitchDirectionTag)
 {
 	GetAvailableActorsToLock();
 	
 	TArray<AActor*> ActorsOnLeft;
 	TArray<AActor*> ActorsOnRight;
-	AActor* NewTargetToLock = nullptr;
-	
 	GetAvailableActorsAroundTarget(ActorsOnLeft, ActorsOnRight);
 	
-	if (InSwitchDirectionTag == WarriorGameplayTags::Player_Event_SwitchTarget_Left)
+	const bool bSwitchRight = InSwitchDirectionTag == WarriorGameplayTags::Player_Event_SwitchTarget_Right;
+
+	const TArray<AActor*>& SameSideActors = bSwitchRight ? ActorsOnRight : ActorsOnLeft;
+	const TArray<AActor*>& OppositeSideActors = bSwitchRight ? ActorsOnLeft : ActorsOnRight;
+
+	AActor* NewTargetToLock = GetNearestTargetFromAvailableActors(SameSideActors);
+
+	if (!NewTargetToLock)
 	{
-		NewTargetToLock = GetNearestTargetFromAvailableActors(ActorsOnLeft);
-	}
-	else
-	{
-		NewTargetToLock = GetNearestTargetFromAvailableActors(ActorsOnRight);
+		NewTargetToLock = GetFarthestAngleTargetFromActors(OppositeSideActors);
 	}
 	
 	if (NewTargetToLock)
@@ -280,6 +309,7 @@ void UWarrior_Hero_GA_TargetLock::ResetTargetLockMovement()
 		GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed = CachedDefaultMaxWalkSpeed;
 	}
 }
+
 
 
 
