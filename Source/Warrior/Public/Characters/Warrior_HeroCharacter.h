@@ -22,6 +22,9 @@ class WARRIOR_API AWarrior_HeroCharacter : public AWarrior_BaseCharacter
 public:
 	AWarrior_HeroCharacter();
 	
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual void BeginPlay() override;
+	
 	//~ Begin APawn Interface.
 	virtual void PossessedBy(AController* NewController) override;
 	//~ End APawn Interface
@@ -37,9 +40,6 @@ public:
 	
 	FORCEINLINE UHeroCombatComponent* GetHeroCombatComponent() const { return HeroCombatComponent; }
 	
-protected:
-	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
-	virtual void BeginPlay() override;
 
 private:
 	
@@ -66,6 +66,11 @@ private:
 	
 	void InputMove(const FInputActionValue& InputActionValue);
 	void InputLook(const FInputActionValue& InputActionValue);
+	
+	void InputSwitchTargetTriggered(const FInputActionValue& InputActionValue);
+	void InputSwitchTargetCompleted(const FInputActionValue& InputActionValue);
+	
+	FVector2D SwitchDirection;
 	
 	void Input_AbilityPressed(FGameplayTag InInputTag);
 	void Input_AbilityReleased(FGameplayTag InInputTag);

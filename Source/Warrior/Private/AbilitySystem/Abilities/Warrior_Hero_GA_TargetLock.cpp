@@ -3,7 +3,10 @@
 
 #include "AbilitySystem/Abilities/Warrior_Hero_GA_TargetLock.h"
 
+#include "EnhancedInputSubsystems.h"
 #include "WarriorDebugHelper.h"
+#include "Warrior_FunctionLibrary.h"
+#include "Warrior_GameplayTags.h"
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "Blueprint/WidgetTree.h"
 #include "Characters/Warrior_HeroCharacter.h"
@@ -12,12 +15,16 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "Widgets/Warrior_WidgetBase.h"
 #include "Controllers/Warrior_HeroController.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/KismetMathLibrary.h"
 
 void UWarrior_Hero_GA_TargetLock::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
                                                   const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo,
                                                   const FGameplayEventData* TriggerEventData)
 {
 	TryLockOnTarget();
+	InitTargetLockMovement();
+	InitTargetLockMappingContext();
 	
 	Super::ActivateAbility(Handle, ActorInfo, ActivationInfo, TriggerEventData);
 	
@@ -27,8 +34,63 @@ void UWarrior_Hero_GA_TargetLock::EndAbility(const FGameplayAbilitySpecHandle Ha
 	const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo,
 	bool bReplicateEndAbility, bool bWasCancelled)
 {
+	ResetTargetLockMovement();
+	ResetTargetLockMappingContext();
 	CleanUp();
+	
 	Super::EndAbility(Handle, ActorInfo, ActivationInfo, bReplicateEndAbility, bWasCancelled);
+}
+
+void UWarrior_Hero_GA_TargetLock::OnTargetLockTick(float DeltaTime)
+{
+	if (!TargetLockedActor || 
+		UWarrior_FunctionLibrary::NativeDoesActorHaveTag(TargetLockedActor, WarriorGameplayTags::Shared_Status_Dead) ||
+		UWarrior_FunctionLibrary::NativeDoesActorHaveTag(GetHeroCharacterFromActorInfo(), WarriorGameplayTags::Shared_Status_Dead))
+	{
+		CancelTargetLockAbility();
+		return;
+	}
+	
+	SetTargetLockWidgetPosition();
+	
+	const bool bShouldOverrideRotation = !UWarrior_FunctionLibrary::NativeDoesActorHaveTag(GetHeroCharacterFromActorInfo(), WarriorGameplayTags::Player_Status_Rolling);
+			
+	if (bShouldOverrideRotation)
+	{
+		FRotator LookAtRot = UKismetMathLibrary::FindLookAtRotation(GetHeroCharacterFromActorInfo()->GetActorLocation(), TargetLockedActor->GetActorLocation());
+	
+		LookAtRot -= FRotator(TargetLockCameraOffsetDistance, 0.f, 0.f);
+		const FRotator CurrentControlRot = GetHeroControllerFromActorInfo()->GetControlRotation();
+		const FRotator TargetRot = FMath::RInterpTo(CurrentControlRot, LookAtRot, DeltaTime, TargetLockRotationInterpSpeed);
+	
+		GetHeroControllerFromActorInfo()->SetControlRotation(FRotator(TargetRot.Pitch, TargetRot.Yaw, 0.f));
+		GetHeroCharacterFromActorInfo()->SetActorRotation(FRotator(0.f, TargetRot.Yaw, 0.f));
+	}
+}
+
+void UWarrior_Hero_GA_TargetLock::SwitchTarget(const FGameplayTag& InSwitchDirectionTag)
+{
+	GetAvailableActorsToLock();
+	
+	TArray<AActor*> ActorsOnLeft;
+	TArray<AActor*> ActorsOnRight;
+	AActor* NewTargetToLock = nullptr;
+	
+	GetAvailableActorsAroundTarget(ActorsOnLeft, ActorsOnRight);
+	
+	if (InSwitchDirectionTag == WarriorGameplayTags::Player_Event_SwitchTarget_Left)
+	{
+		NewTargetToLock = GetNearestTargetFromAvailableActors(ActorsOnLeft);
+	}
+	else
+	{
+		NewTargetToLock = GetNearestTargetFromAvailableActors(ActorsOnRight);
+	}
+	
+	if (NewTargetToLock)
+	{
+		TargetLockedActor = NewTargetToLock;
+	}
 }
 
 void UWarrior_Hero_GA_TargetLock::TryLockOnTarget()
@@ -55,6 +117,7 @@ void UWarrior_Hero_GA_TargetLock::TryLockOnTarget()
 
 void UWarrior_Hero_GA_TargetLock::GetAvailableActorsToLock()
 {
+	AvailableActorsToLock.Empty();
 	TArray<FHitResult> BoxTraceHits;
 	
 	UKismetSystemLibrary::BoxTraceMultiForObjects(
@@ -86,6 +149,36 @@ AActor* UWarrior_Hero_GA_TargetLock::GetNearestTargetFromAvailableActors(const T
 	return UGameplayStatics::FindNearestActor(GetHeroCharacterFromActorInfo()->GetActorLocation(), InAvailableActors, ClosestDistance);
 }
 
+void UWarrior_Hero_GA_TargetLock::GetAvailableActorsAroundTarget(TArray<AActor*>& OutActorsOnLeft, TArray<AActor*>& OutActorsOnRight)
+{
+	if (!TargetLockedActor || AvailableActorsToLock.IsEmpty())
+	{
+		CancelTargetLockAbility();
+		return;
+	}
+	
+	const FVector PlayerLocation = GetHeroCharacterFromActorInfo()->GetActorLocation();
+	const FVector PlayerToTargetNormalized = (TargetLockedActor->GetActorLocation() - PlayerLocation).GetSafeNormal();
+	
+	for (AActor* AvailableActor : AvailableActorsToLock)
+	{
+		if (!AvailableActor || AvailableActor == TargetLockedActor) continue;
+		
+		const FVector PlayerToAvailableNormalized = (AvailableActor->GetActorLocation() - PlayerLocation).GetSafeNormal();
+		
+		const FVector CrossResult = FVector::CrossProduct(PlayerToTargetNormalized, PlayerToAvailableNormalized);
+	
+		if (CrossResult.Z > 0.f)
+		{
+			OutActorsOnRight.AddUnique(AvailableActor);
+		}
+		else
+		{
+			OutActorsOnLeft.AddUnique(AvailableActor);
+		}
+	}
+}
+
 void UWarrior_Hero_GA_TargetLock::DrawTargetLockWidget()
 {
 	if (!TargetLockWidget)
@@ -95,22 +188,6 @@ void UWarrior_Hero_GA_TargetLock::DrawTargetLockWidget()
         
         check(TargetLockWidget);
         TargetLockWidget->AddToViewport();
-	}
-}
-
-void UWarrior_Hero_GA_TargetLock::CancelTargetLockAbility()
-{
-	CancelAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true);
-}
-
-void UWarrior_Hero_GA_TargetLock::CleanUp()
-{
-	AvailableActorsToLock.Empty();
-	TargetLockedActor = nullptr;
-	
-	if (TargetLockWidget)
-	{
-		TargetLockWidget->RemoveFromParent();
 	}
 }
 
@@ -146,6 +223,62 @@ void UWarrior_Hero_GA_TargetLock::SetTargetLockWidgetPosition()
 	ScreenPosition -= (TargetLockedWidgetSize / 2.f);
 	
 	TargetLockWidget->SetPositionInViewport(ScreenPosition, false);
+}
+
+void UWarrior_Hero_GA_TargetLock::InitTargetLockMovement()
+{
+	CachedDefaultMaxWalkSpeed = GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed;
+	GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed = TargetLockMaxWalkSpeed;
+}
+
+void UWarrior_Hero_GA_TargetLock::InitTargetLockMappingContext()
+{
+	const ULocalPlayer* HeroLocalPlayer = GetHeroControllerFromActorInfo()->GetLocalPlayer();
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(HeroLocalPlayer);
+
+	check(Subsystem);
+	
+	Subsystem->AddMappingContext(TargetLockMappingContext, 3);
+
+}
+
+void UWarrior_Hero_GA_TargetLock::ResetTargetLockMappingContext()
+{
+	if (!GetHeroControllerFromActorInfo()) return;
+	
+	const ULocalPlayer* HeroLocalPlayer = GetHeroControllerFromActorInfo()->GetLocalPlayer();
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(HeroLocalPlayer);
+
+	check(Subsystem);
+	Subsystem->RemoveMappingContext(TargetLockMappingContext);
+}
+
+void UWarrior_Hero_GA_TargetLock::CancelTargetLockAbility()
+{
+	CancelAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true);
+}
+
+void UWarrior_Hero_GA_TargetLock::CleanUp()
+{
+	AvailableActorsToLock.Empty();
+	TargetLockedActor = nullptr;
+	
+	if (TargetLockWidget)
+	{
+		TargetLockWidget->RemoveFromParent();
+	}
+	
+	TargetLockWidget = nullptr;
+	TargetLockedWidgetSize = FVector2D::ZeroVector;
+	CachedDefaultMaxWalkSpeed = 0.f;
+}
+
+void UWarrior_Hero_GA_TargetLock::ResetTargetLockMovement()
+{
+	if (CachedDefaultMaxWalkSpeed > 0.f)
+	{
+		GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed = CachedDefaultMaxWalkSpeed;
+	}
 }
 
 

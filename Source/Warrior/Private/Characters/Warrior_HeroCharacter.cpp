@@ -88,6 +88,9 @@ void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerIn
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Move, ETriggerEvent::Triggered, this, &ThisClass::InputMove);
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Look, ETriggerEvent::Triggered, this, &ThisClass::InputLook);
 
+	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_SwitchTarget, ETriggerEvent::Triggered, this, &ThisClass::InputSwitchTargetTriggered);
+	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_SwitchTarget, ETriggerEvent::Completed, this, &ThisClass::InputSwitchTargetCompleted);
+
 	Warrior_InputComponent->BindAbilityInputAction(InputConfigDataAsset, this, &ThisClass::Input_AbilityPressed, &AWarrior_HeroCharacter::Input_AbilityReleased);
 	
 }
@@ -127,6 +130,23 @@ void AWarrior_HeroCharacter::InputLook(const FInputActionValue& InputActionValue
 	{
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AWarrior_HeroCharacter::InputSwitchTargetTriggered(const FInputActionValue& InputActionValue)
+{
+	SwitchDirection = InputActionValue.Get<FVector2D>();
+}
+
+void AWarrior_HeroCharacter::InputSwitchTargetCompleted(const FInputActionValue& InputActionValue)
+{
+	FGameplayEventData Data;
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+		this,
+		SwitchDirection.X > 0.f ? WarriorGameplayTags::Player_Event_SwitchTarget_Right : WarriorGameplayTags::Player_Event_SwitchTarget_Left,
+		Data
+		);
+	
+	
 }
 
 void AWarrior_HeroCharacter::Input_AbilityPressed(FGameplayTag InInputTag)

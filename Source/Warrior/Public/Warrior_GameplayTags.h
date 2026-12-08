@@ -20,6 +20,7 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_TargetLock)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SwitchTarget)
 	
 	
 	/** Player Tags **/
@@ -38,6 +39,8 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Unequip_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_HitPause)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SuccessfulBlock)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Left)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Right)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_JumpToFinisher)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rolling)
