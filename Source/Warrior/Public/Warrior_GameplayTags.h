@@ -67,6 +67,7 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Event_MeleeHit)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Event_HitReact)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Event_SpawnProjectile)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_SetByCaller_BaseDamage)
 	
