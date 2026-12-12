@@ -3,12 +3,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayEffectTypes.h"
+#include "Abilities/GameplayAbilityTypes.h"
 #include "GameFramework/Actor.h"
 #include "Warrior_ProjectileBase.generated.h"
 
+class USphereComponent;
 class UProjectileMovementComponent;
 class UNiagaraComponent;
-class UBoxComponent;
 
 UENUM(BlueprintType)
 enum class EProjectileDamagePolicy : uint8 
@@ -30,7 +32,7 @@ protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(BlueprintReadWrite, VisibleDefaultsOnly, Category = "Projectile")
-	UBoxComponent* ProjectileCollisionBox;
+	USphereComponent* ProjectileCollisionSphere;
 	
 	UPROPERTY(BlueprintReadWrite, VisibleDefaultsOnly, Category = "Projectile")
 	UNiagaraComponent* ProjectileNiagaraComponent;
@@ -40,4 +42,20 @@ protected:
 	
 	UPROPERTY(BlueprintReadWrite, EditDefaultsOnly, Category = "Projectile")
 	EProjectileDamagePolicy ProjectileDamagePolicy = EProjectileDamagePolicy::InHit;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Projectile", meta = (ExposeOnSpawn = true))
+	FGameplayEffectSpecHandle ProjectileDamageEffectSpecHandle;
+	
+	UFUNCTION()
+	virtual void OnProjectileHit(UPrimitiveComponent* HitComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit);
+
+	UFUNCTION()
+	virtual void OnProjectileBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+
+	UFUNCTION(BlueprintImplementableEvent, meta = (DisplayName = "On Spawn Projectile Hit FX"))
+	void BP_OnSpawnProjectileHitFX(const FVector& HitLocation);
+	
+	
+private:
+	void HandleApplyProjectileDamage(AActor* InHitPawn, const FGameplayEventData& InEventData);
 };

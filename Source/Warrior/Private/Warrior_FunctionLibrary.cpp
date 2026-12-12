@@ -128,4 +128,14 @@ bool UWarrior_FunctionLibrary::IsValidBlock(AActor* InAttacker, AActor* InDefend
 	return DotResult < 0.f;
 }
 
+bool UWarrior_FunctionLibrary::ApplyGameplayEffectSpecHandleToTargetActor(AActor* InInstigator, AActor* InTargetActor,
+	const FGameplayEffectSpecHandle& InSpecHandle)
+{
+	UWarrior_AbilitySystemComponent* SourceASC = NativeGetWarriorASCFromActor(InInstigator);
+	UWarrior_AbilitySystemComponent* TargetASC = NativeGetWarriorASCFromActor(InTargetActor);
+	
+	FActiveGameplayEffectHandle ActiveGameplayEffectHandle = SourceASC->ApplyGameplayEffectSpecToTarget(*InSpecHandle.Data, TargetASC);
+	return ActiveGameplayEffectHandle.WasSuccessfullyApplied();
+}
+
 

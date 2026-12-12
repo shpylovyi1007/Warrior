@@ -3,8 +3,11 @@
 
 #include "Items/Warrior_ProjectileBase.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
 #include "NiagaraComponent.h"
-#include "Components/BoxComponent.h"
+#include "Warrior_FunctionLibrary.h"
+#include "Warrior_GameplayTags.h"
+#include "Components/SphereComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 
 
@@ -12,12 +15,14 @@ AWarrior_ProjectileBase::AWarrior_ProjectileBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	
-	ProjectileCollisionBox = CreateDefaultSubobject<UBoxComponent>("ProjectileCollisionBox");
-	SetRootComponent(ProjectileCollisionBox);
-	ProjectileCollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-	ProjectileCollisionBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
-	ProjectileCollisionBox->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
-	ProjectileCollisionBox->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
+	ProjectileCollisionSphere = CreateDefaultSubobject<USphereComponent>("ProjectileCollisionBox");
+	SetRootComponent(ProjectileCollisionSphere);
+	ProjectileCollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+	ProjectileCollisionSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
+	ProjectileCollisionSphere->SetCollisionResponseToChannel(ECC_WorldStatic, ECR_Block);
+	ProjectileCollisionSphere->SetCollisionResponseToChannel(ECC_WorldDynamic, ECR_Block);
+	ProjectileCollisionSphere->OnComponentHit.AddUniqueDynamic(this, &ThisClass::OnProjectileHit);
+	ProjectileCollisionSphere->OnComponentBeginOverlap.AddUniqueDynamic(this, &ThisClass::OnProjectileBeginOverlap);
 	
 	ProjectileNiagaraComponent = CreateDefaultSubobject<UNiagaraComponent>("ProjectileNiagaraComponent");
 	ProjectileNiagaraComponent->SetupAttachment(GetRootComponent());
@@ -35,6 +40,74 @@ void AWarrior_ProjectileBase::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	if (ProjectileDamagePolicy == EProjectileDamagePolicy::OnBeginOverlap)
+	{
+		ProjectileCollisionSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	}
+	
+}
+
+void AWarrior_ProjectileBase::OnProjectileHit(UPrimitiveComponent* HitComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+{
+	BP_OnSpawnProjectileHitFX(Hit.ImpactPoint);
+	
+	APawn* HitPawn = Cast<APawn>(OtherActor);
+	
+	if (!HitPawn || !UWarrior_FunctionLibrary::IsTargetPawnHostile(GetInstigator(), HitPawn))
+	{
+		Destroy();
+		return;
+	}
+	
+	bool bIsValidBlock = false;
+	const bool bIsPlayerBlocking = UWarrior_FunctionLibrary::NativeDoesActorHaveTag(HitPawn, WarriorGameplayTags::Player_Status_Blocking);
+	
+	if (bIsPlayerBlocking)
+	{
+		bIsValidBlock = UWarrior_FunctionLibrary::IsValidBlock(this, HitPawn);
+	}
+	
+	FGameplayEventData Data;
+	Data.Instigator = this;
+	Data.Target = HitPawn;
+	
+	if (bIsValidBlock)
+	{
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+			HitPawn,
+			WarriorGameplayTags::Player_Event_SuccessfulBlock,
+			Data
+		);
+	}
+	else
+	{
+		HandleApplyProjectileDamage(HitPawn, Data);
+	}
+	
+	Destroy();
+}
+
+void AWarrior_ProjectileBase::OnProjectileBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+}
+
+void AWarrior_ProjectileBase::HandleApplyProjectileDamage(AActor* InHitPawn, const FGameplayEventData& InEventData)
+{
+	check(ProjectileDamageEffectSpecHandle.IsValid());
+	
+	const bool bWasApplied = UWarrior_FunctionLibrary::ApplyGameplayEffectSpecHandleToTargetActor(GetInstigator(), InHitPawn, ProjectileDamageEffectSpecHandle);
+
+	if (bWasApplied)
+	{
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
+			InHitPawn,
+			WarriorGameplayTags::Shared_Event_HitReact,
+			InEventData
+		);
+	}
+
 }
 
 
