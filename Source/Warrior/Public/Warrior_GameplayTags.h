@@ -59,6 +59,7 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Status_Strafing)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Status_UnderAttack)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Enemy_Status_Unblockable)
 	
 	
 	/** Shared Tags **/

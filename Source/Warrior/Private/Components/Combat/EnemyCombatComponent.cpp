@@ -19,9 +19,9 @@ void UEnemyCombatComponent::OnHitTargetActor(AActor* HitActor)
 	bool bIsValidBlock = false;
 	
 	const bool bIsPlayerBlocking = UWarrior_FunctionLibrary::NativeDoesActorHaveTag(HitActor, WarriorGameplayTags::Player_Status_Blocking);
-	const bool bIsAttackUnblockable = false;
+	const bool bIsMyAttackUnblockable = UWarrior_FunctionLibrary::NativeDoesActorHaveTag(GetOwningPawn(), WarriorGameplayTags::Enemy_Status_Unblockable);
 	
-	if (bIsPlayerBlocking && !bIsAttackUnblockable)
+	if (bIsPlayerBlocking && !bIsMyAttackUnblockable)
 	{
 		bIsValidBlock = UWarrior_FunctionLibrary::IsValidBlock(GetOwningPawn(), HitActor);
 	}

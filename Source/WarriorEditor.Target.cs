@@ -8,7 +8,7 @@ public class WarriorEditorTarget : TargetRules
 	public WarriorEditorTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Editor;
-		DefaultBuildSettings = BuildSettingsVersion.V7;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
 
 		ExtraModuleNames.AddRange( new string[] { "Warrior" } );
 	}

@@ -15,15 +15,24 @@
   <component name="ChangeListManager">
     <list default="true" id="10e36917-f799-4dff-b05b-dc913aa55e83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Glacer_Projectile.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Glacer_Projectile.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Config/DefaultEditor.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEditor.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/Enemies/Gruntling/Enemy_Gruntling_Glacer/SK_Gruntling_Glacer.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Enemies/Gruntling/Enemy_Gruntling_Glacer/SK_Gruntling_Glacer.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/Enemies/Gruntling/Enemy_Gruntling_Guardian/SK_Gruntling_Guardian_Skeleton.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Enemies/Gruntling/Enemy_Gruntling_Guardian/SK_Gruntling_Guardian_Skeleton.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/EQS/EQS_FindShootProjectileLocation.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/EQS/EQS_FindShootProjectileLocation.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/DataAssets/DA_GlacerStartUp.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/DataAssets/DA_GlacerStartUp.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayEffect/CT_GlacerStats.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayEffect/CT_GlacerStats.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Glacer/BP_Projectile_Glacer.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Glacer/BP_Projectile_Glacer.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Glacer/BT_Glacer.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Glacer/BT_Glacer.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Montages/AM_Glacer_Cast.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Montages/AM_Glacer_Cast.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Shared/BP_Projectile_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Shared/BP_Projectile_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Items/Warrior_ProjectileBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Items/Warrior_ProjectileBase.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_FunctionLibrary.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_FunctionLibrary.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_FunctionLibrary.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_FunctionLibrary.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Shared/GameplayAbility/GA_Enemy_MeleeAttack_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Shared/GameplayAbility/GA_Enemy_MeleeAttack_Base.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior.Target.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior.Target.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Components/Combat/EnemyCombatComponent.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Components/Combat/EnemyCombatComponent.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/WarriorEditor.Target.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/WarriorEditor.Target.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Warrior.uproject" beforeDir="false" afterPath="$PROJECT_DIR$/Warrior.uproject" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +43,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="1760" />
+    <option name="cachedIndexableFilesCount" value="663" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -52,9 +61,11 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Abilities/Warrior_EnemyGameplayAbility.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Abilities/Warrior_Hero_GA_TargetLock.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/AbilityTasks/AbilityTask_ExecuteTaskOnTick.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/Items/Warrior_ProjectileBase.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/Warrior_FunctionLibrary.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://G:/Unreal Engine/UE_5.8/Engine/Source/Runtime/Engine/Classes/Components/PrimitiveComponent.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://G:/Unreal Engine/UE_5.8/Engine/Source/Runtime/GameplayTasks/Classes/GameplayTask.h" root0="FORCE_HIGHLIGHTING" />
@@ -66,61 +77,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000000463067" />
-      <entry key="S2" value="1.0027600518889377" />
-      <entry key="S5" value="1.1222666383081696" />
-      <entry key="S10" value="1.4894834941444755" />
-      <entry key="S30" value="3.6185272136340005" />
-      <entry key="S60" value="7.550391010826606" />
-      <entry key="M2" value="14.147332971226245" />
-      <entry key="M5" value="38.11019428343837" />
-      <entry key="M10" value="72.11429435258617" />
-      <entry key="M15" value="95.35466769402159" />
-      <entry key="M30" value="137.47305574794498" />
-      <entry key="H1" value="182.7175173456104" />
-      <entry key="H2" value="257.7296417514964" />
-      <entry key="H4" value="454.3421583905837" />
-      <entry key="D1" value="1275.4841197508297" />
-      <entry key="W1" value="1617.8284378095823" />
+      <entry key="MS100" value="3.783629807584838E-31" />
+      <entry key="MS500" value="8.233447633499251E-7" />
+      <entry key="S2" value="0.030122806967112073" />
+      <entry key="S5" value="0.24663580213275096" />
+      <entry key="S10" value="0.5206184970357681" />
+      <entry key="S30" value="1.7629332150084436" />
+      <entry key="S60" value="5.4082325317170366" />
+      <entry key="M2" value="13.631888225078944" />
+      <entry key="M5" value="38.574613428343724" />
+      <entry key="M10" value="74.21838104630197" />
+      <entry key="M15" value="99.45511256617587" />
+      <entry key="M30" value="145.5227788178101" />
+      <entry key="H1" value="194.14646755365547" />
+      <entry key="H2" value="271.1519882578319" />
+      <entry key="H4" value="468.37945239741487" />
+      <entry key="D1" value="1291.6588040172558" />
+      <entry key="W1" value="1635.498239004352" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.475303586039964E-125" />
-      <entry key="MS500" value="1.0808770100327531E-25" />
-      <entry key="S2" value="5.733820194712532E-7" />
-      <entry key="S5" value="0.003186968283826767" />
-      <entry key="S10" value="0.056482953111769" />
-      <entry key="S30" value="0.43945720064551075" />
-      <entry key="S60" value="1.2021226921752945" />
-      <entry key="M2" value="3.167819429485147" />
-      <entry key="M5" value="7.957053334876291" />
-      <entry key="M10" value="12.567074165876589" />
-      <entry key="M15" value="15.720604089973325" />
-      <entry key="M30" value="23.395515501593707" />
-      <entry key="H1" value="35.102097618172316" />
-      <entry key="H2" value="53.45988208303231" />
-      <entry key="H4" value="93.87514537209859" />
-      <entry key="D1" value="253.72046294905374" />
-      <entry key="W1" value="319.05552300761576" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000027494" />
+      <entry key="S2" value="1.0013030167686312" />
+      <entry key="S5" value="1.0816739832302527" />
+      <entry key="S10" value="1.3731350723091469" />
+      <entry key="S30" value="2.1266757170196215" />
+      <entry key="S60" value="2.648401958565463" />
+      <entry key="M2" value="3.8685412902569234" />
+      <entry key="M5" value="8.176499418565204" />
+      <entry key="M10" value="13.189627172642991" />
+      <entry key="M15" value="16.682481754706075" />
+      <entry key="M30" value="24.83780260874559" />
+      <entry key="H1" value="36.91878439933652" />
+      <entry key="H2" value="55.553767606758804" />
+      <entry key="H4" value="96.07807605188661" />
+      <entry key="D1" value="256.36084687021327" />
+      <entry key="W1" value="321.99089604701" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6441624542524193E-9" />
-      <entry key="MS500" value="0.01750608147178564" />
-      <entry key="S2" value="0.3640496833397337" />
-      <entry key="S5" value="0.7278228794198833" />
-      <entry key="S10" value="1.213307945540573" />
-      <entry key="S30" value="3.819984631952858" />
-      <entry key="S60" value="8.563524714365224" />
-      <entry key="M2" value="17.15615196315735" />
-      <entry key="M5" value="45.94014432900631" />
-      <entry key="M10" value="84.58370908046932" />
-      <entry key="M15" value="110.99478597068172" />
-      <entry key="M30" value="160.81147677489363" />
-      <entry key="H1" value="217.77946137084265" />
-      <entry key="H2" value="311.1605547390685" />
-      <entry key="H4" value="548.192500106785" />
-      <entry key="D1" value="1529.19329277552" />
-      <entry key="W1" value="1936.8819219235806" />
+      <entry key="MS100" value="2.9874641969261852E-15" />
+      <entry key="MS500" value="0.0012446888597092286" />
+      <entry key="S2" value="0.19330076251392567" />
+      <entry key="S5" value="0.6760737870758361" />
+      <entry key="S10" value="1.353164308319722" />
+      <entry key="S30" value="3.567754650534684" />
+      <entry key="S60" value="7.84012185619118" />
+      <entry key="M2" value="17.336319140574965" />
+      <entry key="M5" value="46.62077988801755" />
+      <entry key="M10" value="87.30489142429613" />
+      <entry key="M15" value="116.0515577898522" />
+      <entry key="M30" value="170.29928031428966" />
+      <entry key="H1" value="231.0224435064021" />
+      <entry key="H2" value="326.67527220049726" />
+      <entry key="H4" value="564.4319322079886" />
+      <entry key="D1" value="1548.008209707075" />
+      <entry key="W1" value="1957.4870726752783" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -164,10 +175,10 @@
         <option name="CONFIGURATION" value="DebugGame Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="G:/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../UE_5.9/Engine/Binaries/Win64/UnrealEditor-Win64-DebugGame.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Unreal\Projects\Warrior\Warrior.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="G:/Unreal Engine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UE_5.9" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -180,7 +191,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/Warrior-Win64-DebugGame.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="G:/Unreal Engine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UE_5.9" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -190,10 +201,10 @@
         <option name="CONFIGURATION" value="Development Editor" />
         <option name="PLATFORM" value="Win64" />
         <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
-        <option name="EXECUTABLE_PATH" value="G:/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe" />
+        <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/../../UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value=" &quot;C:\Unreal\Projects\Warrior\Warrior.uproject&quot;" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="G:/Unreal Engine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UE_5.9" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -206,7 +217,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/Warrior.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="G:/Unreal Engine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UE_5.9" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -219,7 +230,7 @@
         <option name="EXECUTABLE_PATH" value="$PROJECT_DIR$/Binaries/Win64/Warrior-Win64-Shipping.exe" />
         <option name="MANDATORY_PROGRAM_PARAMETERS" value="" />
         <option name="CUSTOM_PROGRAM_PARAMETERS" value="" />
-        <option name="WORKING_DIRECTORY" value="G:/Unreal Engine/UE_5.8" />
+        <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../../UE_5.9" />
         <option name="PASS_PARENT_ENVS" value="1" />
         <option name="USE_EXTERNAL_CONSOLE" value="1" />
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="FORCE_CONSOLE" />
@@ -248,6 +259,9 @@
       <workItem from="1796899224503" duration="1341000" />
       <workItem from="1797074081006" duration="8748000" />
       <workItem from="1797097011402" duration="20000" />
+      <workItem from="1797097424107" duration="202000" />
+      <workItem from="1797097666826" duration="185000" />
+      <workItem from="1797097878062" duration="2452000" />
     </task>
     <task id="LOCAL-00001" summary="Hero Combat Abilities - Roll, Block, Perfect block">
       <option name="closed" value="true" />
@@ -281,7 +295,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796835195710</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Range attack">
+      <option name="closed" value="true" />
+      <created>1797097526240</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1797097526240</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -295,7 +317,8 @@
     <MESSAGE value="Target enemy lock" />
     <MESSAGE value="Tweaking switch target lock - input mouse wheel axis" />
     <MESSAGE value="Ranged enemy" />
-    <option name="LAST_COMMIT_MESSAGE" value="Ranged enemy" />
+    <MESSAGE value="Range attack" />
+    <option name="LAST_COMMIT_MESSAGE" value="Range attack" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
