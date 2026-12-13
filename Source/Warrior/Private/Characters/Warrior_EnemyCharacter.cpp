@@ -3,6 +3,8 @@
 
 #include "Characters/Warrior_EnemyCharacter.h"
 
+#include "Warrior_FunctionLibrary.h"
+#include "Components/CapsuleComponent.h"
 #include "Components/WidgetComponent.h"
 #include "Components/Combat/EnemyCombatComponent.h"
 #include "Components/UI/EnemyUIComponent.h"
@@ -29,6 +31,17 @@ AWarrior_EnemyCharacter::AWarrior_EnemyCharacter()
 	GetCharacterMovement()->BrakingDecelerationWalking = 1000.f;
 	
 	EnemyCombatComponent = CreateDefaultSubobject<UEnemyCombatComponent>("EnemyCombatComponent");
+	
+	EnemyLeftHandCollisionComponent = CreateDefaultSubobject<UCapsuleComponent>("LeftHandCollisionComponent");
+	EnemyLeftHandCollisionComponent->SetupAttachment(GetMesh());
+	EnemyLeftHandCollisionComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	EnemyLeftHandCollisionComponent->OnComponentBeginOverlap.AddUniqueDynamic(this, &ThisClass::OnBodyCollisionSphereBeginOverlap);
+	
+	EnemyRightHandCollisionComponent = CreateDefaultSubobject<UCapsuleComponent>("RightHandCollisionComponent");
+	EnemyRightHandCollisionComponent->SetupAttachment(GetMesh());
+	EnemyRightHandCollisionComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	EnemyRightHandCollisionComponent->OnComponentBeginOverlap.AddUniqueDynamic(this, &ThisClass::OnBodyCollisionSphereBeginOverlap);
+	
 	EnemyUIComponent = CreateDefaultSubobject<UEnemyUIComponent>("EnemyUIComponent");
 	EnemyHealthWidgetComponent = CreateDefaultSubobject<UWidgetComponent>("EnemyHealthWidgetComponent");
 	EnemyHealthWidgetComponent->SetupAttachment(GetMesh());
@@ -41,6 +54,35 @@ void AWarrior_EnemyCharacter::BeginPlay()
 	if (UWarrior_WidgetBase* HealthWidget = Cast<UWarrior_WidgetBase>(EnemyHealthWidgetComponent->GetUserWidgetObject()))
 	{
 		HealthWidget->InitEnemyCreatedWidget(this);
+	}
+}
+
+#if WITH_EDITOR
+void AWarrior_EnemyCharacter::PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)
+{
+	Super::PostEditChangeProperty(PropertyChangedEvent);
+	
+	if (PropertyChangedEvent.GetMemberPropertyName() == GET_MEMBER_NAME_CHECKED(ThisClass, LeftHandCollisionComponentAttachBoneName))
+	{
+		EnemyLeftHandCollisionComponent->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, LeftHandCollisionComponentAttachBoneName);
+	}
+	
+	if (PropertyChangedEvent.GetMemberPropertyName() == GET_MEMBER_NAME_CHECKED(ThisClass, RightHandCollisionComponentAttachBoneName))
+	{
+		EnemyRightHandCollisionComponent->AttachToComponent(GetMesh(), FAttachmentTransformRules::SnapToTargetNotIncludingScale, RightHandCollisionComponentAttachBoneName);
+	}
+}
+#endif
+
+void AWarrior_EnemyCharacter::OnBodyCollisionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent,
+     AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (APawn* HitPawn = Cast<APawn>(OtherActor))
+	{
+		if (UWarrior_FunctionLibrary::IsTargetPawnHostile(this, HitPawn))
+		{
+			EnemyCombatComponent->OnHitTargetActor(HitPawn);
+		}
 	}
 }
 

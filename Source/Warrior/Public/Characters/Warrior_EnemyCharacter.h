@@ -32,24 +32,42 @@ public:
 	//~ End IPawnUIInterface Interface
 
 	FORCEINLINE UEnemyCombatComponent* GetEnemyCombatComponent() const { return EnemyCombatComponent; }
+	FORCEINLINE UCapsuleComponent* GetEnemyLeftHandCollisionComponent() const { return EnemyLeftHandCollisionComponent; }
+	FORCEINLINE UCapsuleComponent* GetEnemyRightHandCollisionComponent() const { return EnemyRightHandCollisionComponent; }
 	
-protected:
 	virtual void BeginPlay() override;
 	
-private:
+#if WITH_EDITOR
+	//~ Begin UObject Interface.
+	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
+	//~ End UObject Interface
+#endif
 	
-#pragma region Components
+protected:	
+	UFUNCTION()
+	virtual void OnBodyCollisionSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(EditDefaultsOnly, Category = "Combat")
+	FName LeftHandCollisionComponentAttachBoneName;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Combat")
+	FName RightHandCollisionComponentAttachBoneName;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
 	UEnemyCombatComponent* EnemyCombatComponent;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	UCapsuleComponent* EnemyLeftHandCollisionComponent;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+	UCapsuleComponent* EnemyRightHandCollisionComponent;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	UEnemyUIComponent* EnemyUIComponent;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	UWidgetComponent* EnemyHealthWidgetComponent;
 	
-#pragma endregion
 	
 	void InitEnemyStartUpData();
 };
