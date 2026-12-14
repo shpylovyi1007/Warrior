@@ -15,28 +15,23 @@
   <component name="ChangeListManager">
     <list default="true" id="10e36917-f799-4dff-b05b-dc913aa55e83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Assets/Enemies/Enemy_Frost_Giant/Enemy_Frost_Giant_All_Animation/ExoGame_FrostGiant_Intro.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Enemies/Enemy_Frost_Giant/Enemy_Frost_Giant_All_Animation/ExoGame_FrostGiant_Intro.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Assets/Sounds/Creatures/IceGiant/SC_Giant_Swing_2.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Sounds/Creatures/IceGiant/SC_Giant_Swing_2.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Assets/Sounds/Creatures/Troll/SC_TrollSwing_2.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/Sounds/Creatures/Troll/SC_TrollSwing_2.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/BB_Enemy_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/BB_Enemy_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/BP_EnemyCharacter_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/BP_EnemyCharacter_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/DummyEnemy/BP_Grantling_Guardian_Dummy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/DummyEnemy/BP_Grantling_Guardian_Dummy.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/DummyEnemy/BT_Guardian_Dummy.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/DummyEnemy/BT_Guardian_Dummy.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BP_AIC_FrostGiant.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BP_AIC_FrostGiant.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BP_FrostGiant.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BP_FrostGiant.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BT_FrostGiant.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/BT_FrostGiant.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/DataAssets/DA_FrostGiant_StartUp.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/FrostGiant/DataAssets/DA_FrostGiant_StartUp.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/BP_EnemyGrantling_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/BP_EnemyGrantling_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Glacer_Melee_1.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Glacer_Melee_1.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Guardian_Melee_1.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/GameplayAbility/GA_Guardian_Melee_1.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Guardian/BP_Grantling_Guardian.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Guardian/BP_Grantling_Guardian.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Montages/AM_Glacer_MeleeAttack_1.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/EnemyCharacters/Gruntling/Montages/AM_GuardiantMeleeAttack_1.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Widgets/EnemyWidgets/WBP_DefaultEnemyHealthBar.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/EnemyWidgets/WBP_DefaultEnemyHealthBar.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/A/K8/HFGKM975OHAJSDK613AKU0.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultGameplayTags.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_HeroStartUp.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_HeroStartUp.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_InputConfig.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_InputConfig.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_UnequipSword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_UnequipSword.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/GA_Hero_Roll.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/GA_Hero_Roll.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/HeavyAttack/GA_Hero_HeavyAttackMaster.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/HeavyAttack/GA_Hero_HeavyAttackMaster.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttackMaster.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttackMaster.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplayEffect/GE_Hero_Static.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplayEffect/GE_Hero_Static.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroSword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroSword.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Sword.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Shared/GameplayAbility/GA_Shared_SpawnWeapon_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Shared/GameplayAbility/GA_Shared_SpawnWeapon_Base.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Shared/GameplayEffect/GE_Shared_DealDamage.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Shared/GameplayEffect/GE_Shared_DealDamage.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/B/EJ/76R4I3H8P2K0G6D8DF63ZX.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/B/EJ/76R4I3H8P2K0G6D8DF63ZX.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AbilitySystemComponent.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AbilitySystemComponent.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AttributeSet.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AttributeSet.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Warrior.Build.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Warrior.Build.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,61 +80,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="4.3159793532008155E-65" />
-      <entry key="MS500" value="3.742850861737392E-13" />
-      <entry key="S2" value="0.0034671874359621943" />
-      <entry key="S5" value="0.48522738079689376" />
-      <entry key="S10" value="2.7142104456543374" />
-      <entry key="S30" value="8.798690669674329" />
-      <entry key="S60" value="11.87171762062348" />
-      <entry key="M2" value="14.227186201113323" />
-      <entry key="M5" value="19.1380563019646" />
-      <entry key="M10" value="24.453772921469717" />
-      <entry key="M15" value="27.82447778828992" />
-      <entry key="M30" value="40.39160849922612" />
-      <entry key="H1" value="81.56657667081005" />
-      <entry key="H2" value="172.0229445268384" />
-      <entry key="H4" value="355.9018129899219" />
-      <entry key="D1" value="1438.173013920192" />
-      <entry key="W1" value="2085.8002233380594" />
+      <entry key="MS100" value="1.3204009241508934" />
+      <entry key="MS500" value="2.338016236344563" />
+      <entry key="S2" value="2.805481539025436" />
+      <entry key="S5" value="2.9195145800653357" />
+      <entry key="S10" value="2.959717300849904" />
+      <entry key="S30" value="3.09491839003313" />
+      <entry key="S60" value="3.484049317685949" />
+      <entry key="M2" value="4.20783835880581" />
+      <entry key="M5" value="5.950285490985631" />
+      <entry key="M10" value="10.475505193889786" />
+      <entry key="M15" value="15.843955779399673" />
+      <entry key="M30" value="29.927052070587436" />
+      <entry key="H1" value="49.501317881500775" />
+      <entry key="H2" value="95.84912742134723" />
+      <entry key="H4" value="232.9275994056121" />
+      <entry key="D1" value="1341.3612011532423" />
+      <entry key="W1" value="2123.375670365681" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000013882" />
-      <entry key="MS500" value="1.0042510785831897" />
-      <entry key="S2" value="1.2759417078694941" />
-      <entry key="S5" value="1.8595986803197844" />
-      <entry key="S10" value="2.4883268775780274" />
-      <entry key="S30" value="3.3308292573883893" />
-      <entry key="S60" value="3.6623366263042834" />
-      <entry key="M2" value="4.3612165294634355" />
-      <entry key="M5" value="8.41124788519232" />
-      <entry key="M10" value="13.695786970483436" />
-      <entry key="M15" value="16.900299775859295" />
-      <entry key="M30" value="24.061098455019856" />
-      <entry key="H1" value="38.27221249177453" />
-      <entry key="H2" value="64.00528996910805" />
-      <entry key="H4" value="109.56911083071212" />
-      <entry key="D1" value="337.4603983218351" />
-      <entry key="W1" value="466.8645012157275" />
+      <entry key="MS100" value="5.385512962704026E-124" />
+      <entry key="MS500" value="2.2204015622972826E-25" />
+      <entry key="S2" value="7.851346951367349E-7" />
+      <entry key="S5" value="0.005001977055971542" />
+      <entry key="S10" value="0.09879209256981829" />
+      <entry key="S30" value="0.9020631332982424" />
+      <entry key="S60" value="2.2514800965917687" />
+      <entry key="M2" value="4.525206772280737" />
+      <entry key="M5" value="7.8138122849788765" />
+      <entry key="M10" value="9.62630557744485" />
+      <entry key="M15" value="10.381445541523837" />
+      <entry key="M30" value="11.39525972081968" />
+      <entry key="H1" value="13.875056767956645" />
+      <entry key="H2" value="26.574917633966155" />
+      <entry key="H4" value="64.18011254864336" />
+      <entry key="D1" value="310.4822861535493" />
+      <entry key="W1" value="471.5338813601514" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.48599033443222E-6" />
-      <entry key="MS500" value="0.0809978900620513" />
-      <entry key="S2" value="0.5763927366597055" />
-      <entry key="S5" value="1.670803013613037" />
-      <entry key="S10" value="4.608169441509086" />
-      <entry key="S30" value="11.778982563572374" />
-      <entry key="S60" value="15.324001363692778" />
-      <entry key="M2" value="18.463931986618306" />
-      <entry key="M5" value="27.454826878591607" />
-      <entry key="M10" value="38.065524461362" />
-      <entry key="M15" value="44.65261476636587" />
-      <entry key="M30" value="64.40000400645954" />
-      <entry key="H1" value="119.797357198512" />
-      <entry key="H2" value="235.99387330235754" />
-      <entry key="H4" value="465.44169890565234" />
-      <entry key="D1" value="1775.6184219357826" />
-      <entry key="W1" value="2552.66175154575" />
+      <entry key="MS100" value="1.2536619551528947" />
+      <entry key="MS500" value="2.3117688595748103" />
+      <entry key="S2" value="2.7974358294168744" />
+      <entry key="S5" value="2.9191342466060277" />
+      <entry key="S10" value="3.0354005333761247" />
+      <entry key="S30" value="3.9251162479076784" />
+      <entry key="S60" value="5.632412405135171" />
+      <entry key="M2" value="8.61826645588018" />
+      <entry key="M5" value="13.68086773495" />
+      <entry key="M10" value="20.0499354578113" />
+      <entry key="M15" value="26.188007789408697" />
+      <entry key="M30" value="41.30180672254757" />
+      <entry key="H1" value="63.363631203105335" />
+      <entry key="H2" value="122.4109373168111" />
+      <entry key="H4" value="297.09117497373364" />
+      <entry key="D1" value="1651.8297956566273" />
+      <entry key="W1" value="2594.9065636951036" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -272,7 +267,7 @@
       <workItem from="1797097878062" duration="3129000" />
       <workItem from="1797152706427" duration="6994000" />
       <workItem from="1797189375481" duration="673000" />
-      <workItem from="1797246275163" duration="6976000" />
+      <workItem from="1797246275163" duration="10207000" />
     </task>
     <task id="LOCAL-00001" summary="Hero Combat Abilities - Roll, Block, Perfect block">
       <option name="closed" value="true" />
@@ -338,7 +333,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797192227962</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Giant summon ability">
+      <option name="closed" value="true" />
+      <created>1797270466777</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1797270466777</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -356,7 +359,8 @@
     <MESSAGE value="Update unreal 5.9 and melee attack for Glacer enemy" />
     <MESSAGE value="Adjusting the Boss Enemy" />
     <MESSAGE value="Giant Boss combo melee attack" />
-    <option name="LAST_COMMIT_MESSAGE" value="Giant Boss combo melee attack" />
+    <MESSAGE value="Giant summon ability" />
+    <option name="LAST_COMMIT_MESSAGE" value="Giant summon ability" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

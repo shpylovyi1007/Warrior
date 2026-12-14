@@ -21,6 +21,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_TargetLock)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SwitchTarget)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_Rage)
 	
 	
 	/** Player Tags **/
@@ -32,6 +33,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Roll)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Block)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_TargetLock)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Rage)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Weapon_Sword)
 	
@@ -41,11 +43,16 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SuccessfulBlock)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Left)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Right)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_ActivateRage)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_JumpToFinisher)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rolling)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Blocking)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_TargetLock)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_Activating)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_Active)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_Full)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_None)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Heavy)
@@ -80,6 +87,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Status_HitReact_Left)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Status_HitReact_Right)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Status_HitReact_Back)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Shared_Status_Invincible)
 
 }
 
