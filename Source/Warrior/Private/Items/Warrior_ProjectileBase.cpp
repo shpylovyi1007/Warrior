@@ -7,7 +7,9 @@
 #include "NiagaraComponent.h"
 #include "Warrior_FunctionLibrary.h"
 #include "Warrior_GameplayTags.h"
-#include "Components/SphereComponent.h"
+#include "Chaos/Character/CharacterGroundConstraintContainer.h"
+#include "Chaos/Deformable/MuscleActivationConstraints.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 
 
@@ -15,7 +17,7 @@ AWarrior_ProjectileBase::AWarrior_ProjectileBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	
-	ProjectileCollisionSphere = CreateDefaultSubobject<USphereComponent>("ProjectileCollisionBox");
+	ProjectileCollisionSphere = CreateDefaultSubobject<UCapsuleComponent>("ProjectileCollisionBox");
 	SetRootComponent(ProjectileCollisionSphere);
 	ProjectileCollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	ProjectileCollisionSphere->SetCollisionResponseToChannel(ECC_Pawn, ECR_Block);
@@ -91,6 +93,22 @@ void AWarrior_ProjectileBase::OnProjectileHit(UPrimitiveComponent* HitComponent,
 void AWarrior_ProjectileBase::OnProjectileBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
+	if (OverlappedActors.Contains(OtherActor)) return;
+	
+	OverlappedActors.AddUnique(OtherActor);
+	
+	if (APawn* HitPawn = Cast<APawn>(OtherActor))
+	{
+		FGameplayEventData Data;
+		Data.Instigator = GetInstigator();
+		Data.Target = HitPawn;
+		
+		if (UWarrior_FunctionLibrary::IsTargetPawnHostile(GetInstigator(), HitPawn))
+		{
+			HandleApplyProjectileDamage(HitPawn, Data);
+		}
+	}
+	
 }
 
 void AWarrior_ProjectileBase::HandleApplyProjectileDamage(AActor* InHitPawn, const FGameplayEventData& InEventData)

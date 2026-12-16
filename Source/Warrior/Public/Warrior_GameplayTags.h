@@ -22,6 +22,8 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_TargetLock)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SwitchTarget)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_Rage)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SpecialWeaponAbility_Light)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SpecialWeaponAbility_Heavy)
 	
 	
 	/** Player Tags **/
@@ -34,8 +36,13 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Block)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_TargetLock)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Rage)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_SpecialWeaponAbility_Light)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_SpecialWeaponAbility_Heavy)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Weapon_Sword)
+	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Cooldown_SpecialWeaponAbility_Light)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Cooldown_SpecialWeaponAbility_Heavy)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Equip_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Unequip_Sword)
@@ -56,6 +63,9 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Heavy)
+	
+	
+	
 	
 	
 	/** Enemy Tags **/

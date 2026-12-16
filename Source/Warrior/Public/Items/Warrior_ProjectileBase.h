@@ -8,7 +8,7 @@
 #include "GameFramework/Actor.h"
 #include "Warrior_ProjectileBase.generated.h"
 
-class USphereComponent;
+class UCapsuleComponent;
 class UProjectileMovementComponent;
 class UNiagaraComponent;
 
@@ -32,7 +32,7 @@ protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(BlueprintReadWrite, VisibleDefaultsOnly, Category = "Projectile")
-	USphereComponent* ProjectileCollisionSphere;
+	UCapsuleComponent* ProjectileCollisionSphere;
 	
 	UPROPERTY(BlueprintReadWrite, VisibleDefaultsOnly, Category = "Projectile")
 	UNiagaraComponent* ProjectileNiagaraComponent;
@@ -58,4 +58,7 @@ protected:
 	
 private:
 	void HandleApplyProjectileDamage(AActor* InHitPawn, const FGameplayEventData& InEventData);
+	
+	UPROPERTY()
+	TArray<AActor*> OverlappedActors;
 };
