@@ -9,6 +9,7 @@ namespace WarriorGameplayTags
 	/** Input Tags **/
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Move)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Look)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_FreeLook)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_EquipWeapon)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_UnequipWeapon)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_LightAttack_Sword)

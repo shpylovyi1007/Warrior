@@ -15,35 +15,15 @@
   <component name="ChangeListManager">
     <list default="true" id="10e36917-f799-4dff-b05b-dc913aa55e83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Config/DefaultEngine.ini" beforeDir="false" afterPath="$PROJECT_DIR$/Config/DefaultEngine.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_CharM_Warrior.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_CharM_Warrior.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_Hero.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_Hero.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Medieval_long_sword/medieval_long_sword/StaticMeshes/SM_long_sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Medieval_long_sword/medieval_long_sword/StaticMeshes/SM_long_sword.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/ABP_Hero.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/ABP_Hero.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/BP_HeroCharacter.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/BP_HeroCharacter.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_InputConfig.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_InputConfig.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_EquipSword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_EquipSword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/GA_Hero_Rage.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/GA_Hero_Rage.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/HeavyAttack/GA_Hero_HeavyAttackMaster.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/HeavyAttack/GA_Hero_HeavyAttackMaster.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttackMaster.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttackMaster.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttack_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/LightAttack/GA_Hero_LightAttack_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplayEffect/CT_HeroStats.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplayEffect/CT_HeroStats.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroSword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroSword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/CT_HeroWeaponStats.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/CT_HeroWeaponStats.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack1_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack1_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack2_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack2_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack3_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack3_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack4_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Montages/LightAttacks/AM_Hero_LightAttack4_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Shared/BP_Projectile_Base.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Shared/BP_Projectile_Base.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Widgets/HeroWidgets/WBP_Hero_Overlay.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/HeroWidgets/WBP_Hero_Overlay.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Widgets/TemplateWidgets/WBP_IconSlot.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Widgets/TemplateWidgets/WBP_IconSlot.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/B/EJ/76R4I3H8P2K0G6D8DF63ZX.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/B/EJ/76R4I3H8P2K0G6D8DF63ZX.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AbilitySystemComponent.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/AbilitySystem/Warrior_AbilitySystemComponent.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Items/Warrior_ProjectileBase.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Items/Warrior_ProjectileBase.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Default.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/Input/IMC_Default.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Characters/Warrior_HeroCharacter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Characters/Warrior_HeroCharacter.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/AbilitySystem/Warrior_AbilitySystemComponent.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/AbilitySystem/Warrior_AbilitySystemComponent.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Components/UI/HeroUIComponent.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Components/UI/HeroUIComponent.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/WarriorTypes/Warrior_StructTypes.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/WarriorTypes/Warrior_StructTypes.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Characters/Warrior_HeroCharacter.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Characters/Warrior_HeroCharacter.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -82,6 +62,7 @@
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Private/Warrior_FunctionLibrary.cpp" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Public/AbilitySystem/AbilityTasks/AbilityTask_WaitSpawnEnemies.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Source/Warrior/Public/Items/Warrior_ProjectileBase.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../UE_5.9/Engine/Source/Runtime/Core/Public/Misc/MTAccessDetector.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../UE_5.9/Engine/Source/Runtime/Engine/Classes/Components/PrimitiveComponent.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../UE_5.9/Engine/Source/Runtime/GameplayTasks/Classes/GameplayTask.h" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../UE_5.9/Engine/Source/Runtime/GameplayTasks/Private/GameplayTask.cpp" root0="FORCE_HIGHLIGHTING" />
@@ -94,61 +75,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000012586264406" />
-      <entry key="S5" value="1.0145983338031845" />
-      <entry key="S10" value="1.2408107046806474" />
-      <entry key="S30" value="4.869802089604239" />
-      <entry key="S60" value="11.871628019039859" />
-      <entry key="M2" value="24.78025714667832" />
-      <entry key="M5" value="50.30504728438641" />
-      <entry key="M10" value="73.23340035471047" />
-      <entry key="M15" value="86.13387500143325" />
-      <entry key="M30" value="105.08775122291597" />
-      <entry key="H1" value="124.74538293831037" />
-      <entry key="H2" value="161.58309641766226" />
-      <entry key="H4" value="268.37433406012946" />
-      <entry key="D1" value="1363.0078050481704" />
-      <entry key="W1" value="2250.130620544464" />
+      <entry key="MS100" value="1.7588680432162493" />
+      <entry key="MS500" value="3.53307624264676" />
+      <entry key="S2" value="5.570526721603899" />
+      <entry key="S5" value="10.257381388016638" />
+      <entry key="S10" value="20.04190230211391" />
+      <entry key="S30" value="39.85607084652955" />
+      <entry key="S60" value="50.71790807110479" />
+      <entry key="M2" value="61.77523505592705" />
+      <entry key="M5" value="102.20778939989655" />
+      <entry key="M10" value="189.8845741658445" />
+      <entry key="M15" value="277.3358041066054" />
+      <entry key="M30" value="506.35751215705176" />
+      <entry key="H1" value="844.7989223196665" />
+      <entry key="H2" value="1237.8347554754666" />
+      <entry key="H4" value="1613.4183411271192" />
+      <entry key="D1" value="3004.356379458652" />
+      <entry key="W1" value="4179.091679643555" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.4567383733705575E-36" />
-      <entry key="MS500" value="8.09788344502795E-8" />
-      <entry key="S2" value="0.02172234962325375" />
-      <entry key="S5" value="0.37272279590873686" />
-      <entry key="S10" value="1.0361181748503923" />
-      <entry key="S30" value="2.0960958620844035" />
-      <entry key="S60" value="2.5409047415831845" />
-      <entry key="M2" value="3.005982636011622" />
-      <entry key="M5" value="3.784065659897443" />
-      <entry key="M10" value="4.281419344644909" />
-      <entry key="M15" value="4.507118321715678" />
-      <entry key="M30" value="5.191376712612683" />
-      <entry key="H1" value="7.982573284462696" />
-      <entry key="H2" value="17.082887587760833" />
-      <entry key="H4" value="46.14887275921896" />
-      <entry key="D1" value="294.54469432873776" />
-      <entry key="W1" value="480.3476840009399" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.4471367149744177E-153" />
+      <entry key="S10" value="5.871232166227357E-77" />
+      <entry key="S30" value="3.886658811865409E-26" />
+      <entry key="S60" value="1.9714613721245613E-13" />
+      <entry key="M2" value="4.4425076656226454E-7" />
+      <entry key="M5" value="0.0030920230667010923" />
+      <entry key="M10" value="0.07437057771761178" />
+      <entry key="M15" value="0.23731087075126844" />
+      <entry key="M30" value="0.8132843557907277" />
+      <entry key="H1" value="1.5780431862608058" />
+      <entry key="H2" value="3.1982461935073045" />
+      <entry key="H4" value="13.968498356184405" />
+      <entry key="D1" value="236.33411213420277" />
+      <entry key="W1" value="467.6363777288188" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.689546878792415E-10" />
-      <entry key="MS500" value="0.015409910450275385" />
-      <entry key="S2" value="0.36765745350689233" />
-      <entry key="S5" value="0.974529799807914" />
-      <entry key="S10" value="1.9312651831335284" />
-      <entry key="S30" value="6.657230497047535" />
-      <entry key="S60" value="14.137796874065259" />
-      <entry key="M2" value="27.564533903576955" />
-      <entry key="M5" value="53.95212432543401" />
-      <entry key="M10" value="77.4323785551168" />
-      <entry key="M15" value="90.58214810222731" />
-      <entry key="M30" value="110.24684785900135" />
-      <entry key="H1" value="132.70905074349244" />
-      <entry key="H2" value="178.6522114910556" />
-      <entry key="H4" value="314.50890364839876" />
-      <entry key="D1" value="1657.5391609810817" />
-      <entry key="W1" value="2730.475212515069" />
+      <entry key="MS100" value="1.7069395259840334" />
+      <entry key="MS500" value="3.5123075830171304" />
+      <entry key="S2" value="5.562470912458958" />
+      <entry key="S5" value="10.25154400747434" />
+      <entry key="S10" value="20.036241167179085" />
+      <entry key="S30" value="39.85232707249627" />
+      <entry key="S60" value="50.71552968165939" />
+      <entry key="M2" value="61.77378888273582" />
+      <entry key="M5" value="102.20991776077908" />
+      <entry key="M10" value="189.95797956518322" />
+      <entry key="M15" value="277.5720738877261" />
+      <entry key="M30" value="507.1696629177183" />
+      <entry key="H1" value="846.3758573101475" />
+      <entry key="H2" value="1241.0313761846123" />
+      <entry key="H4" value="1627.3827991555186" />
+      <entry key="D1" value="3240.6798173985376" />
+      <entry key="W1" value="4646.725050927029" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -163,29 +144,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Uproject.Warrior.executor&quot;: &quot;Debug&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Uproject.Warrior.executor": "Run",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="Warrior" type="Uproject" factoryName="rider.uproject">
       <configuration_1 setup="1">
@@ -285,7 +266,11 @@
       <workItem from="1797324678910" duration="5271000" />
       <workItem from="1797342698555" duration="1112000" />
       <workItem from="1797355386771" duration="1210000" />
-      <workItem from="1797411733260" duration="1738000" />
+      <workItem from="1797411733260" duration="2143000" />
+      <workItem from="1797801402651" duration="872000" />
+      <workItem from="1797842877189" duration="2644000" />
+      <workItem from="1797943001620" duration="4779000" />
+      <workItem from="1798019983852" duration="12748000" />
     </task>
     <task id="LOCAL-00001" summary="Hero Combat Abilities - Roll, Block, Perfect block">
       <option name="closed" value="true" />
@@ -367,7 +352,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797275932388</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Weapon Ability">
+      <option name="closed" value="true" />
+      <created>1797430014937</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1797430014937</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -387,7 +380,8 @@
     <MESSAGE value="Giant Boss combo melee attack" />
     <MESSAGE value="Giant summon ability" />
     <MESSAGE value="Warrior Rage ability" />
-    <option name="LAST_COMMIT_MESSAGE" value="Warrior Rage ability" />
+    <MESSAGE value="Weapon Ability" />
+    <option name="LAST_COMMIT_MESSAGE" value="Weapon Ability" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -4,7 +4,7 @@
 #include "Characters/Warrior_HeroCharacter.h"
 
 #include "EnhancedInputSubsystems.h"
-#include "WarriorDebugHelper.h"
+#include "Warrior_FunctionLibrary.h"
 #include "Warrior_GameplayTags.h"
 #include "AbilitySystem/Warrior_AbilitySystemComponent.h"
 #include "Camera/CameraComponent.h"
@@ -20,7 +20,8 @@
 
 AWarrior_HeroCharacter::AWarrior_HeroCharacter()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 	
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.f);
 	
@@ -38,7 +39,8 @@ AWarrior_HeroCharacter::AWarrior_HeroCharacter()
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
 	
-	GetCharacterMovement()->bOrientRotationToMovement = true;
+	GetCharacterMovement()->bOrientRotationToMovement = false;
+	GetCharacterMovement()->bUseControllerDesiredRotation = false;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 500.f, 0.0f);
 	GetCharacterMovement()->MaxWalkSpeed = 400.f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.f;
@@ -86,7 +88,10 @@ void AWarrior_HeroCharacter::SetupPlayerInputComponent(UInputComponent* PlayerIn
 	UWarrior_InputComponent* Warrior_InputComponent = CastChecked<UWarrior_InputComponent>(PlayerInputComponent);
 	
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Move, ETriggerEvent::Triggered, this, &ThisClass::InputMove);
+	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Move, ETriggerEvent::Completed, this, &ThisClass::InputMoveCompleted);
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_Look, ETriggerEvent::Triggered, this, &ThisClass::InputLook);
+	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_FreeLook, ETriggerEvent::Started, this, &ThisClass::InputFreeLookStarted);
+	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_FreeLook, ETriggerEvent::Completed, this, &ThisClass::InputFreeLookCompleted);
 
 	Warrior_InputComponent->BindNativeInputAction(InputConfigDataAsset, WarriorGameplayTags::InputTag_SwitchTarget, ETriggerEvent::Triggered, this, &ThisClass::InputSwitchTargetTriggered);
 
@@ -100,10 +105,35 @@ void AWarrior_HeroCharacter::BeginPlay()
 	
 }
 
+void AWarrior_HeroCharacter::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	
+	if (!bReturningCamera || !Controller) return;
+	
+	if (UWarrior_FunctionLibrary::NativeDoesActorHaveTag(this, WarriorGameplayTags::Player_Status_TargetLock))
+	{
+		FinishFreeLook();
+		return;
+	}
+	
+	const FRotator Current = Controller->GetControlRotation();
+	const FRotator Target(Current.Pitch, FreeLookYaw, Current.Roll);
+	const FRotator NewRotation = FMath::RInterpTo(Current, Target, DeltaSeconds, FreeLookReturnSpeed);
+	Controller->SetControlRotation(NewRotation);
+	
+	if (FMath::Abs(FMath::FindDeltaAngleDegrees(NewRotation.Yaw, FreeLookYaw)) < 0.5f)
+	{
+		FinishFreeLook();
+	}
+}
+
 void AWarrior_HeroCharacter::InputMove(const FInputActionValue& InputActionValue)
 {
+	GetCharacterMovement()->bUseControllerDesiredRotation = !bFreeLook;
+	
 	const FVector2D MovementVector = InputActionValue.Get<FVector2D>();
-	const FRotator MovementRotation(0.f, Controller->GetControlRotation().Yaw, 0.f);
+	const FRotator MovementRotation(0.f, bFreeLook ? FreeLookYaw : Controller->GetControlRotation().Yaw, 0.f);
 	
 	if (MovementVector.Y != 0.f)
 	{
@@ -118,10 +148,15 @@ void AWarrior_HeroCharacter::InputMove(const FInputActionValue& InputActionValue
 	}
 }
 
+void AWarrior_HeroCharacter::InputMoveCompleted(const FInputActionValue& InputActionValue)
+{
+	GetCharacterMovement()->bUseControllerDesiredRotation = false;
+}
+
 void AWarrior_HeroCharacter::InputLook(const FInputActionValue& InputActionValue)
 {
 	const FVector2D LookAxisVector = InputActionValue.Get<FVector2D>();
-	if (LookAxisVector.X != 0.f)
+	if (LookAxisVector.X != 0.f && !bReturningCamera)
 	{
 		AddControllerYawInput(LookAxisVector.X);
 	}
@@ -129,6 +164,36 @@ void AWarrior_HeroCharacter::InputLook(const FInputActionValue& InputActionValue
 	{
 		AddControllerPitchInput(LookAxisVector.Y);
 	}
+}
+
+void AWarrior_HeroCharacter::InputFreeLookStarted(const FInputActionValue& InputActionValue)
+{
+	if (UWarrior_FunctionLibrary::NativeDoesActorHaveTag(this, WarriorGameplayTags::Player_Status_TargetLock)) return;
+	
+	if (!bReturningCamera)
+	{
+		FreeLookYaw = Controller->GetControlRotation().Yaw;
+	}
+	
+	bFreeLook = true;
+	bReturningCamera = false;
+	SetActorTickEnabled(false);
+	GetCharacterMovement()->bUseControllerDesiredRotation = false;
+}
+
+void AWarrior_HeroCharacter::InputFreeLookCompleted(const FInputActionValue& InputActionValue)
+{
+	if (!bFreeLook) return;
+	
+	bReturningCamera = true;
+	SetActorTickEnabled(true);
+}
+
+void AWarrior_HeroCharacter::FinishFreeLook()
+{
+	bReturningCamera = false;
+	bFreeLook = false;
+	SetActorTickEnabled(false);
 }
 
 void AWarrior_HeroCharacter::InputSwitchTargetTriggered(const FInputActionValue& InputActionValue)

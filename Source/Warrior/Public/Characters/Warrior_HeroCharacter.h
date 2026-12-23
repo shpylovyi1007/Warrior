@@ -24,6 +24,7 @@ public:
 	
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
 	
 	//~ Begin APawn Interface.
 	virtual void PossessedBy(AController* NewController) override;
@@ -69,7 +70,19 @@ private:
 	float SwitchTargetCooldown = 0.15f;
 	
 	void InputMove(const FInputActionValue& InputActionValue);
+	void InputMoveCompleted(const FInputActionValue& InputActionValue);
 	void InputLook(const FInputActionValue& InputActionValue);
+	void InputFreeLookStarted(const FInputActionValue& InputActionValue);
+	void InputFreeLookCompleted(const FInputActionValue& InputActionValue);
+	
+	bool bFreeLook = false;
+	bool bReturningCamera = false;
+	float FreeLookYaw = 0.f;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Camera", meta = (ClampMin = "0.1"))
+	float FreeLookReturnSpeed = 8.f;
+	
+	void FinishFreeLook();
 	
 	void InputSwitchTargetTriggered(const FInputActionValue& InputActionValue);
 	

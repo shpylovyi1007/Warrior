@@ -8,6 +8,7 @@ namespace WarriorGameplayTags
 	/** Input Tags **/
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_Move, "InputTag.Move")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_Look, "InputTag.Look")
+	UE_DEFINE_GAMEPLAY_TAG(InputTag_FreeLook, "InputTag.FreeLook")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_EquipWeapon, "InputTag.EquipWeapon")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_UnequipWeapon, "InputTag.UnequipWeapon")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_LightAttack_Sword, "InputTag.LightAttack.Sword")
