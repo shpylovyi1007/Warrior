@@ -13,10 +13,15 @@ namespace WarriorGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_UnequipWeapon, "InputTag.UnequipWeapon")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_LightAttack_Sword, "InputTag.LightAttack.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_HeavyAttack_Sword, "InputTag.HeavyAttack.Sword")
+	
+	UE_DEFINE_GAMEPLAY_TAG(InputTag_Bow_ArrowShot, "InputTag.Bow.ArrowShot")
+	UE_DEFINE_GAMEPLAY_TAG(InputTag_Bow_CancelAiming, "InputTag.Bow.CancelAiming")
+	
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_Roll, "InputTag.Roll")
 	
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_MustBeHeld, "InputTag.MustBeHeld")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_MustBeHeld_Block, "InputTag.MustBeHeld.Block")
+	UE_DEFINE_GAMEPLAY_TAG(InputTag_MustBeHeld_Bow_Aiming, "InputTag.MustBeHeld.Bow.Aiming")
 	
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_Toggleable, "InputTag.Toggleable")
 	UE_DEFINE_GAMEPLAY_TAG(InputTag_Toggleable_TargetLock, "InputTag.Toggleable.TargetLock")
@@ -30,6 +35,11 @@ namespace WarriorGameplayTags
 	/** Player Tags **/
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Equip_Sword, "Player.Ability.Equip.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Unequip_Sword, "Player.Ability.Unequip.Sword")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Equip_Bow, "Player.Ability.Equip.Bow")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Unequip_Bow, "Player.Ability.Unequip.Bow")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_ArrowShot, "Player.Ability.ArrowShot")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Bow_Aiming, "Player.Ability.Bow.Aiming")
+	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_Light_Sword, "Player.Ability.Attack.Light.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_Heavy_Sword, "Player.Ability.Attack.Heavy.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_HitPause, "Player.Ability.HitPause")
@@ -42,12 +52,16 @@ namespace WarriorGameplayTags
 	
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Weapon_Sword, "Player.Weapon.Sword")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Weapon_Bow, "Player.Weapon.Bow")
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Cooldown_SpecialWeaponAbility_Light, "Player.Cooldown.SpecialWeaponAbility.Light")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Cooldown_SpecialWeaponAbility_Heavy, "Player.Cooldown.SpecialWeaponAbility.Heavy")
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_Equip_Sword, "Player.Event.Equip.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_Unequip_Sword, "Player.Event.Unequip.Sword")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Event_Equip_Bow, "Player.Event.Equip.Bow")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Event_Unequip_Bow, "Player.Event.Unequip.Bow")
+	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_HitPause, "Player.Event.HitPause")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SuccessfulBlock, "Player.Event.SuccessfulBlock")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SwitchTarget_Left, "Player.Event.SwitchTarget.Left")
@@ -63,8 +77,13 @@ namespace WarriorGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rage_Full, "Player.Status.Rage.Full")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rage_None, "Player.Status.Rage.None")
 	
+	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Aiming, "Player.Status.Aiming")
+	
 	UE_DEFINE_GAMEPLAY_TAG(Player_SetByCaller_AttackType_Light, "Player.SetByCaller.AttackType.Light")
 	UE_DEFINE_GAMEPLAY_TAG(Player_SetByCaller_AttackType_Heavy, "Player.SetByCaller.AttackType.Heavy")
+	
+	UE_DEFINE_GAMEPLAY_TAG(Player_SetByCaller_AttackType_Arrow, "Player.SetByCaller.AttackType.Arrow")
+	
 	
 	
 	/** Enemy Tags **/

@@ -14,10 +14,15 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_UnequipWeapon)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_LightAttack_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_HeavyAttack_Sword)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Bow_ArrowShot)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Bow_CancelAiming)
+	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Roll)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_MustBeHeld)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_MustBeHeld_Block)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_MustBeHeld_Bow_Aiming)
+	
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Toggleable_TargetLock)
@@ -30,6 +35,11 @@ namespace WarriorGameplayTags
 	/** Player Tags **/
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Equip_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Unequip_Sword)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Equip_Bow)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Unequip_Bow)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_ArrowShot)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Bow_Aiming)
+	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_Light_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_Heavy_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_HitPause)
@@ -41,12 +51,15 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_SpecialWeaponAbility_Heavy)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Weapon_Sword)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Weapon_Bow)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Cooldown_SpecialWeaponAbility_Light)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Cooldown_SpecialWeaponAbility_Heavy)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Equip_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Unequip_Sword)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Equip_Bow)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_Unequip_Bow)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_HitPause)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SuccessfulBlock)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Left)
@@ -62,8 +75,11 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_Full)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_None)
 	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Aiming)
+	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Heavy)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Arrow)
 	
 	
 	
