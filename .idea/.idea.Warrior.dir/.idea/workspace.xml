@@ -15,23 +15,17 @@
   <component name="ChangeListManager">
     <list default="true" id="10e36917-f799-4dff-b05b-dc913aa55e83" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Warrior.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Medieval_long_sword/medieval_long_sword/Materials/sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Medieval_long_sword/medieval_long_sword/Materials/sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Arrow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Arrow.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Binding.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Binding.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow_PhysicsAsset.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow_PhysicsAsset.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow_Skeleton.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/BowArrow_Skeleton.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Mesh.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Mesh.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Mesh_PhysicsAsset.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Mesh_PhysicsAsset.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Skeleton.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Shortbow_Skeleton.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/String.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/String.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Wood.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/Wood.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/shortbowexportDraw_and_Fire.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/shortbowexportDraw_and_Fire.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/shortbowexportShortbow_Draw_and_Fire.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Fab/Wooden_Bow_and_Arrow/shortbowexportShortbow_Draw_and_Fire.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/AnimLayer_Hero_Sword.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/AnimLayer_Hero_Sword.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/MasterAnimLayer_Hero.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/A/JE/C5SOW29NI82VBENGHTIU31.uasset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/E/23/TW2O7A1X0OWGDDSCGE4RDC.uasset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/HeroCharacter/Animations/Bow/Standing_Disarm_Bow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/HeroCharacter/Animations/Bow/Standing_Disarm_Bow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/HeroCharacter/Animations/Bow/Standing_Equip_Bow__1_.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/HeroCharacter/Animations/Bow/Standing_Equip_Bow__1_.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_Hero.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Assets/HeroCharacter/SK_Hero.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/ABP_Hero.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/ABP_Hero.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/AnimLayer_Hero_Bow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/AnimLayer_Hero_Bow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/MasterAnimLayer_Hero.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/AnimBP/AnimLayer/MasterAnimLayer_Hero.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_HeroStartUp.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/DataAssets/DA_HeroStartUp.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_EquipBow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_EquipBow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_UnequipBow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/GameplatAbility/Equipping/GA_Hero_UnequipBow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroBow.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/PlayerCharacter/HeroWeapon/BP_HeroBow.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/__ExternalActors__/Maps/Lvl_FeatureDevMap/E/43/M9A9ZE8JN5H11FF9KSE03J.uasset" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Private/Warrior_GameplayTags.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/Warrior/Public/Warrior_GameplayTags.h" afterDir="false" />
     </list>
@@ -85,23 +79,23 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000124" />
-      <entry key="MS500" value="1.0038674321650025" />
-      <entry key="S2" value="1.9998881062665994" />
-      <entry key="S5" value="4.231569767033792" />
-      <entry key="S10" value="6.054784481665196" />
-      <entry key="S30" value="8.64070006588614" />
-      <entry key="S60" value="10.724240140430087" />
-      <entry key="M2" value="16.172364347836123" />
-      <entry key="M5" value="31.575572530281704" />
-      <entry key="M10" value="44.933707595766805" />
-      <entry key="M15" value="51.593364240480064" />
-      <entry key="M30" value="66.1230160752368" />
-      <entry key="H1" value="146.63240728267365" />
-      <entry key="H2" value="448.08437994031954" />
-      <entry key="H4" value="972.7491437418088" />
-      <entry key="D1" value="2841.222807954681" />
-      <entry key="W1" value="4259.5508245282845" />
+      <entry key="MS100" value="1.3340643498689508" />
+      <entry key="MS500" value="2.422574753664371" />
+      <entry key="S2" value="4.989789983587608" />
+      <entry key="S5" value="6.511250092667625" />
+      <entry key="S10" value="7.196755023712513" />
+      <entry key="S30" value="7.717876275214759" />
+      <entry key="S60" value="7.857053530157181" />
+      <entry key="M2" value="7.928048761098919" />
+      <entry key="M5" value="7.9711236538976475" />
+      <entry key="M10" value="8.022578568045667" />
+      <entry key="M15" value="8.460516447899174" />
+      <entry key="M30" value="14.597365804334263" />
+      <entry key="H1" value="54.03462146634823" />
+      <entry key="H2" value="256.4346319503878" />
+      <entry key="H4" value="731.719031846494" />
+      <entry key="D1" value="2716.9650266766826" />
+      <entry key="W1" value="4245.666111039329" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -109,37 +103,37 @@
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
       <entry key="S10" value="0.0" />
-      <entry key="S30" value="9.47855466620315E-159" />
-      <entry key="S60" value="9.735788320300795E-80" />
-      <entry key="M2" value="3.1219044814321504E-40" />
-      <entry key="M5" value="1.6941790040877136E-16" />
-      <entry key="M10" value="1.7408423373251317E-8" />
-      <entry key="M15" value="9.013424450977507E-6" />
-      <entry key="M30" value="0.005012201398961469" />
-      <entry key="H1" value="0.12388306218754268" />
-      <entry key="H2" value="0.8961039989825422" />
-      <entry key="H4" value="7.393889960539529" />
-      <entry key="D1" value="212.5593868288918" />
-      <entry key="W1" value="460.6067205069581" />
+      <entry key="S30" value="2.47758931278274E-222" />
+      <entry key="S60" value="1.5740362235531826E-111" />
+      <entry key="M2" value="3.9695512290786827E-56" />
+      <entry key="M5" value="7.424855658017895E-23" />
+      <entry key="M10" value="1.1524545322399485E-11" />
+      <entry key="M15" value="6.84645980660352E-8" />
+      <entry key="M30" value="4.368342011921839E-4" />
+      <entry key="H1" value="0.0365726131200303" />
+      <entry key="H2" value="0.4868895409661893" />
+      <entry key="H4" value="5.4501568109864476" />
+      <entry key="D1" value="202.02399629405636" />
+      <entry key="W1" value="457.27384964264087" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9265880618903827" />
-      <entry key="MS500" value="0.988680561881528" />
-      <entry key="S2" value="1.9924745401487656" />
-      <entry key="S5" value="4.225340751579393" />
-      <entry key="S10" value="6.050342706485022" />
-      <entry key="S30" value="8.638599009114452" />
-      <entry key="S60" value="10.722925037313876" />
-      <entry key="M2" value="16.171299268552623" />
-      <entry key="M5" value="31.574478539765657" />
-      <entry key="M10" value="44.932786869507375" />
-      <entry key="M15" value="51.59262476013816" />
-      <entry key="M30" value="66.12754891513212" />
-      <entry key="H1" value="146.75591934553785" />
-      <entry key="H2" value="448.97986372192923" />
-      <entry key="H4" value="980.1408040241746" />
-      <entry key="D1" value="3053.772577622336" />
-      <entry key="W1" value="4720.154581342405" />
+      <entry key="MS100" value="1.2144177150229531" />
+      <entry key="MS500" value="2.3701350906209915" />
+      <entry key="S2" value="4.96381009292526" />
+      <entry key="S5" value="6.497847785103347" />
+      <entry key="S10" value="7.189374062324984" />
+      <entry key="S30" value="7.715243411299764" />
+      <entry key="S60" value="7.855714036367957" />
+      <entry key="M2" value="7.927373130493686" />
+      <entry key="M5" value="7.97085197361177" />
+      <entry key="M10" value="8.022441839123639" />
+      <entry key="M15" value="8.460419770169871" />
+      <entry key="M30" value="14.597713902787945" />
+      <entry key="H1" value="54.0710593118272" />
+      <entry key="H2" value="256.9211708562413" />
+      <entry key="H4" value="737.1675379071327" />
+      <entry key="D1" value="2918.9798812038935" />
+      <entry key="W1" value="4702.937018249732" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -284,7 +278,7 @@
       <workItem from="1798040094616" duration="6285000" />
       <workItem from="1798117019214" duration="1840000" />
       <workItem from="1798205426677" duration="1925000" />
-      <workItem from="1798221399066" duration="2599000" />
+      <workItem from="1798221399066" duration="6313000" />
     </task>
     <task id="LOCAL-00001" summary="Hero Combat Abilities - Roll, Block, Perfect block">
       <option name="closed" value="true" />
@@ -390,7 +384,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798059725646</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="Start set up bow shot ability">
+      <option name="closed" value="true" />
+      <created>1798226956054</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1798226956054</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -413,7 +415,8 @@
     <MESSAGE value="Weapon Ability" />
     <MESSAGE value="Procedural free look" />
     <MESSAGE value="Update animations" />
-    <option name="LAST_COMMIT_MESSAGE" value="Update animations" />
+    <MESSAGE value="Start set up bow shot ability" />
+    <option name="LAST_COMMIT_MESSAGE" value="Start set up bow shot ability" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

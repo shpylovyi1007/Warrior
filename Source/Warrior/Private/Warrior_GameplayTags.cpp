@@ -77,6 +77,7 @@ namespace WarriorGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rage_Full, "Player.Status.Rage.Full")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rage_None, "Player.Status.Rage.None")
 	
+	UE_DEFINE_GAMEPLAY_TAG(Player_Status_EquipBow, "Player.Status.EquipBow")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Aiming, "Player.Status.Aiming")
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_SetByCaller_AttackType_Light, "Player.SetByCaller.AttackType.Light")

@@ -75,6 +75,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_Full)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rage_None)
 	
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_EquipBow)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Aiming)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
