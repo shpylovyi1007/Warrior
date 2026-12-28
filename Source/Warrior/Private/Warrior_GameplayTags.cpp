@@ -42,6 +42,8 @@ namespace WarriorGameplayTags
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_Light_Sword, "Player.Ability.Attack.Light.Sword")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_Heavy_Sword, "Player.Ability.Attack.Heavy.Sword")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_ArrowShot_Bow, "Player.Ability.Attack.ArrowShot.Bow")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Attack_Punch_Bow, "Player.Ability.Attack.Punch.Bow")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_HitPause, "Player.Ability.HitPause")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Roll, "Player.Ability.Roll")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Ability_Block, "Player.Ability.Block")
@@ -68,6 +70,7 @@ namespace WarriorGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SwitchTarget_Right, "Player.Event.SwitchTarget.Right")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_ActivateRage, "Player.Event.ActivateRage")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_StartAiming, "Player.Event.StartAiming")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SpawnArrow, "Player.Event.SpawnArrow")
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_JumpToFinisher, "Player.Status.JumpToFinisher")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rolling, "Player.Status.Rolling")

@@ -42,6 +42,8 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_Light_Sword)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_Heavy_Sword)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_ArrowShot_Bow)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Attack_Punch_Bow)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_HitPause)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Roll)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Ability_Block)
@@ -66,6 +68,7 @@ namespace WarriorGameplayTags
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SwitchTarget_Right)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_ActivateRage)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_StartAiming)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Event_SpawnArrow)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_JumpToFinisher)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Rolling)
@@ -78,6 +81,9 @@ namespace WarriorGameplayTags
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_EquipBow)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Aiming)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Drawing)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_FullyDrawn)
+	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_Status_Released)
 	
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Light)
 	UE_DECLARE_GAMEPLAY_TAG_EXTERN(Player_SetByCaller_AttackType_Heavy)

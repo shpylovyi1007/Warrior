@@ -18,36 +18,36 @@ class WARRIOR_API UWarrior_Hero_GA_Aiming : public UWarrior_HeroGameplayAbility
 	
 protected:
 	//~ Begin UGameplayAbility Interface
-	virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
-	virtual void EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled) override;
+	 virtual void ActivateAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, const FGameplayEventData* TriggerEventData) override;
+	 virtual void EndAbility(const FGameplayAbilitySpecHandle Handle, const FGameplayAbilityActorInfo* ActorInfo, const FGameplayAbilityActivationInfo ActivationInfo, bool bReplicateEndAbility, bool bWasCancelled) override;
 	//~ End UGameplayAbility Interface
 	
-	
-private:
-	void InitAimingMovement();
-	void ResetAimingMovement();
-	void InitAimingMappingContext();
-	void ResetAimingMappingContext();
-	void DrawAimingWidget();
-	void SetAimingWidgetPosition();
-	void CleanUp();
-	void CancelAimingAbility();
-	
-	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	TSubclassOf<UWarrior_WidgetBase> AimingWidgetClass;
-	
-	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	UInputMappingContext* AimingMappingContext;
-	
-	UPROPERTY()
-	UWarrior_WidgetBase* AimingWidget;
-	
-	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	float AimingMaxWalkSpeed = 130.f;
-	
-	UPROPERTY()
-	float CachedDefaultMaxWalkSpeed = 0.f;
-	
-	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	float AimingCameraOffsetDistance = 20.f;
+ 	
+ private:
+ 	void InitAimingMovement();
+ 	void ResetAimingMovement();
+ 	void InitAimingMappingContext();
+ 	void ResetAimingMappingContext();
+ 	void DrawAimingWidget();
+ 	void SetAimingWidgetPosition();
+ 	void CleanUp();
+ 	void CancelAimingAbility();
+ 	
+ 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+ 	TSubclassOf<UWarrior_WidgetBase> AimingWidgetClass;
+ 	
+ 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+ 	UInputMappingContext* AimingMappingContext;
+ 	
+ 	UPROPERTY()
+ 	UWarrior_WidgetBase* AimingWidget;
+ 	
+ 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+ 	float AimingMaxWalkSpeed = 130.f;
+ 	
+ 	UPROPERTY()
+ 	float CachedDefaultMaxWalkSpeed = 0.f;
+ 	
+ 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+ 	float AimingCameraOffsetDistance = 20.f;
 };
