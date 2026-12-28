@@ -10,30 +10,47 @@ void UWarrior_AbilitySystemComponent::OnAbilityInputPressed(const FGameplayTag& 
 {
 	if (!InInputTag.IsValid()) return;
 	
-	for (const FGameplayAbilitySpec& AbilitySpec : GetActivatableAbilities())
+	ABILITYLIST_SCOPE_LOCK();
+
+	for (FGameplayAbilitySpec& Spec : ActivatableAbilities.Items)
 	{
-		if (!AbilitySpec.GetDynamicSpecSourceTags().HasTagExact(InInputTag)) continue;
-		
-		if (InInputTag.MatchesTag(WarriorGameplayTags::InputTag_Toggleable) && AbilitySpec.IsActive())
+		if (!Spec.GetDynamicSpecSourceTags().HasTagExact(InInputTag)) continue;
+	
+		if (InInputTag.MatchesTag(WarriorGameplayTags::InputTag_Toggleable) && Spec.IsActive())
 		{
-			CancelAbilityHandle(AbilitySpec.Handle);
+			CancelAbilityHandle(Spec.Handle);
 		}
 		else
 		{
-			TryActivateAbility(AbilitySpec.Handle);
+			AbilitySpecInputPressed(Spec);
+			TryActivateAbility(Spec.Handle);
 		}
 	}
 }
 
 void UWarrior_AbilitySystemComponent::OnAbilityInputReleased(const FGameplayTag& InInputTag)
 {
-	if (!InInputTag.IsValid() || !InInputTag.MatchesTag(WarriorGameplayTags::InputTag_MustBeHeld)) return;
+	if (!InInputTag.IsValid()) return;
 	
-	for (const FGameplayAbilitySpec& AbilitySpec : GetActivatableAbilities())
+	ABILITYLIST_SCOPE_LOCK();
+	
+	for (FGameplayAbilitySpec& Spec : ActivatableAbilities.Items)
 	{
-		if (AbilitySpec.GetDynamicSpecSourceTags().HasTagExact(InInputTag) && AbilitySpec.IsActive())
+		if (!Spec.GetDynamicSpecSourceTags().HasTagExact(InInputTag)) continue;
+		
+		AbilitySpecInputReleased(Spec);
+		
+		if (!Spec.IsActive()) continue;
+		
+		if (UGameplayAbility* Instance = Spec.GetPrimaryInstance())
 		{
-			CancelAbilityHandle(AbilitySpec.Handle);
+			InvokeReplicatedEvent(EAbilityGenericReplicatedEvent::InputReleased, Spec.Handle,
+				Instance->GetCurrentActivationInfo().GetActivationPredictionKey());
+		}
+		
+		if (InInputTag.MatchesTag(WarriorGameplayTags::InputTag_MustBeHeld))
+		{
+			CancelAbilityHandle(Spec.Handle);
 		}
 	}
 }

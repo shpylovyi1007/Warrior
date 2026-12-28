@@ -48,6 +48,4 @@ protected:
  	UPROPERTY()
  	float CachedDefaultMaxWalkSpeed = 0.f;
  	
- 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
- 	float AimingCameraOffsetDistance = 20.f;
 };

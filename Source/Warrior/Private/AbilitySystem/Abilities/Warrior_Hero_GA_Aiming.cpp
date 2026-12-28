@@ -12,6 +12,7 @@ void UWarrior_Hero_GA_Aiming::ActivateAbility(const FGameplayAbilitySpecHandle H
 {
 	InitAimingMovement();
 	InitAimingMappingContext();
+	DrawAimingWidget();
 	
 	Super::ActivateAbility(Handle, ActorInfo, ActivationInfo, TriggerEventData);
 }
