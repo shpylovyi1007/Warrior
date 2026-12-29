@@ -4,6 +4,9 @@
 #include "AbilitySystem/Abilities/Warrior_Hero_GA_Aiming.h"
 
 #include "EnhancedInputSubsystems.h"
+#include "Warrior_GameplayTags.h"
+#include "Abilities/Tasks/AbilityTask_WaitGameplayEvent.h"
+#include "AbilitySystem/AbilityTasks/AbilityTask_ExecuteTaskOnTick.h"
 #include "Characters/Warrior_HeroCharacter.h"
 #include "Controllers/Warrior_HeroController.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -12,7 +15,20 @@ void UWarrior_Hero_GA_Aiming::ActivateAbility(const FGameplayAbilitySpecHandle H
 {
 	InitAimingMovement();
 	InitAimingMappingContext();
-	DrawAimingWidget();
+	
+	UAbilityTask_WaitGameplayEvent* WaitStartAiming = UAbilityTask_WaitGameplayEvent::WaitGameplayEvent(
+		this,
+		WarriorGameplayTags::Player_Event_StartAiming,
+		nullptr,  
+		true,     
+		true      
+	);	
+	WaitStartAiming->EventReceived.AddDynamic(this, &ThisClass::OnStartAimingEventReceived);
+	WaitStartAiming->ReadyForActivation();
+	
+	UAbilityTask_ExecuteTaskOnTick* TickTask = UAbilityTask_ExecuteTaskOnTick::ExecuteTaskOnTick(this);
+	TickTask->OnAbilityTaskTick.AddDynamic(this, &ThisClass::OnAimingTick);
+	TickTask->ReadyForActivation();
 	
 	Super::ActivateAbility(Handle, ActorInfo, ActivationInfo, TriggerEventData);
 }
@@ -37,6 +53,16 @@ void UWarrior_Hero_GA_Aiming::ResetAimingMovement()
 	if (CachedDefaultMaxWalkSpeed > 0.f)
 	{
 		GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed = CachedDefaultMaxWalkSpeed;
+	}
+	
+	AWarrior_HeroController* HeroController = GetHeroControllerFromActorInfo();
+	if (HeroController && HeroController->PlayerCameraManager)
+	{
+		APlayerCameraManager* CameraManager = HeroController->PlayerCameraManager;
+		const APlayerCameraManager* Defaults = CameraManager->GetClass()->GetDefaultObject<APlayerCameraManager>();
+	
+		CameraManager->ViewYawMin = Defaults->ViewYawMin;
+		CameraManager->ViewYawMax = Defaults->ViewYawMax;
 	}
 }
 
@@ -72,10 +98,21 @@ void UWarrior_Hero_GA_Aiming::DrawAimingWidget()
 	}
 }
 
-void UWarrior_Hero_GA_Aiming::SetAimingWidgetPosition()
+void UWarrior_Hero_GA_Aiming::OnStartAimingEventReceived(FGameplayEventData Payload)
 {
-	
+	DrawAimingWidget();
 }
+
+void UWarrior_Hero_GA_Aiming::OnAimingTick(float DeltaTime)
+{
+	APlayerCameraManager* CameraManager = GetHeroControllerFromActorInfo()->PlayerCameraManager;
+	if (!CameraManager) return;
+	
+	const float ActorYaw = GetHeroCharacterFromActorInfo()->GetActorRotation().Yaw;
+	CameraManager->ViewYawMin = ActorYaw - AimingYawLimit;
+	CameraManager->ViewYawMax = ActorYaw + AimingYawLimit;
+}
+
 
 void UWarrior_Hero_GA_Aiming::CleanUp()
 {
@@ -87,7 +124,5 @@ void UWarrior_Hero_GA_Aiming::CleanUp()
 	CachedDefaultMaxWalkSpeed = 0.f;
 }
 
-void UWarrior_Hero_GA_Aiming::CancelAimingAbility()
-{
-	CancelAbility(GetCurrentAbilitySpecHandle(), GetCurrentActorInfo(), GetCurrentActivationInfo(), true);
-}
+
+

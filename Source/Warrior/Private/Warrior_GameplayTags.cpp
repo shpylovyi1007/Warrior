@@ -69,7 +69,9 @@ namespace WarriorGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SwitchTarget_Right, "Player.Event.SwitchTarget.Right")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_ActivateRage, "Player.Event.ActivateRage")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_StartAiming, "Player.Event.StartAiming")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Event_EndAiming, "Player.Event.EndAiming")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Event_SpawnArrow, "Player.Event.SpawnArrow")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Event_RedrawArrow, "Player.Event.RedrawArrow")
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_JumpToFinisher, "Player.Status.JumpToFinisher")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Rolling, "Player.Status.Rolling")
@@ -82,6 +84,7 @@ namespace WarriorGameplayTags
 	
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_EquipBow, "Player.Status.EquipBow")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Aiming, "Player.Status.Aiming")
+	UE_DEFINE_GAMEPLAY_TAG(Player_Status_ArrowReady, "Player.Status.ArrowReady")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Drawing, "Player.Status.Drawing")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_FullyDrawn, "Player.Status.FullyDrawn")
 	UE_DEFINE_GAMEPLAY_TAG(Player_Status_Released, "Player.Status.Released")

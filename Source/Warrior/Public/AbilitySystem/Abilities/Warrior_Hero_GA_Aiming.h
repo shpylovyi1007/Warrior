@@ -29,9 +29,16 @@ protected:
  	void InitAimingMappingContext();
  	void ResetAimingMappingContext();
  	void DrawAimingWidget();
- 	void SetAimingWidgetPosition();
  	void CleanUp();
- 	void CancelAimingAbility();
+	
+	UFUNCTION()
+	void OnStartAimingEventReceived(FGameplayEventData Payload);
+	
+	UFUNCTION()
+	void OnAimingTick(float DeltaTime);
+
+	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+	float AimingYawLimit = 80.f;
  	
  	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
  	TSubclassOf<UWarrior_WidgetBase> AimingWidgetClass;
@@ -44,7 +51,7 @@ protected:
  	
  	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
  	float AimingMaxWalkSpeed = 130.f;
- 	
+	
  	UPROPERTY()
  	float CachedDefaultMaxWalkSpeed = 0.f;
  	
