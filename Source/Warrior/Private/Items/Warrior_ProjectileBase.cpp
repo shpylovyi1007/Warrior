@@ -7,9 +7,8 @@
 #include "NiagaraComponent.h"
 #include "Warrior_FunctionLibrary.h"
 #include "Warrior_GameplayTags.h"
-#include "Chaos/Character/CharacterGroundConstraintContainer.h"
-#include "Chaos/Deformable/MuscleActivationConstraints.h"
 #include "Components/CapsuleComponent.h"
+#include "GameFramework/Character.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 
 
@@ -56,39 +55,40 @@ void AWarrior_ProjectileBase::OnProjectileHit(UPrimitiveComponent* HitComponent,
 	
 	APawn* HitPawn = Cast<APawn>(OtherActor);
 	
-	if (!HitPawn || !UWarrior_FunctionLibrary::IsTargetPawnHostile(GetInstigator(), HitPawn))
+	if (!HitPawn)
 	{
-		Destroy();
+		if (bStickOnHit) StickToTarget(Hit);
+		else Destroy();
 		return;
 	}
 	
-	bool bIsValidBlock = false;
-	const bool bIsPlayerBlocking = UWarrior_FunctionLibrary::NativeDoesActorHaveTag(HitPawn, WarriorGameplayTags::Player_Status_Blocking);
-	
-	if (bIsPlayerBlocking)
+	if (!UWarrior_FunctionLibrary::IsTargetPawnHostile(GetInstigator(), HitPawn))
 	{
-		bIsValidBlock = UWarrior_FunctionLibrary::IsValidBlock(this, HitPawn);
+		Destroy();
+		return;
 	}
 	
 	FGameplayEventData Data;
 	Data.Instigator = this;
 	Data.Target = HitPawn;
 	
-	if (bIsValidBlock)
+	const bool bIsPlayerBlocking = UWarrior_FunctionLibrary::NativeDoesActorHaveTag(HitPawn, WarriorGameplayTags::Player_Status_Blocking);
+	
+	if (bIsPlayerBlocking && UWarrior_FunctionLibrary::IsValidBlock(this, HitPawn))
 	{
 		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(
-			HitPawn,
-			WarriorGameplayTags::Player_Event_SuccessfulBlock,
-			Data
-		);
-	}
-	else
-	{
-		HandleApplyProjectileDamage(HitPawn, Data);
+			HitPawn, WarriorGameplayTags::Player_Event_SuccessfulBlock, Data);
+		Destroy();
+		return;
 	}
 	
-	Destroy();
+	HandleApplyProjectileDamage(HitPawn, Data);
+	
+	if (bStickOnHit) StickToTarget(Hit);
+	else Destroy();
+	
 }
+
 
 void AWarrior_ProjectileBase::OnProjectileBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
@@ -126,6 +126,57 @@ void AWarrior_ProjectileBase::HandleApplyProjectileDamage(AActor* InHitPawn, con
 		);
 	}
 
+}
+
+void AWarrior_ProjectileBase::StickToTarget(const FHitResult& Hit)
+{
+	ProjectileMovementComponent->StopMovementImmediately();
+	ProjectileMovementComponent->Deactivate();
+	ProjectileNiagaraComponent->Deactivate();
+	SetActorEnableCollision(false);
+
+	USceneComponent* AttachTarget = Hit.GetComponent();
+	FVector StickLocation = Hit.ImpactPoint;
+	FName BoneName = NAME_None;
+
+	if (ACharacter* HitCharacter = Cast<ACharacter>(Hit.GetActor()))
+	{
+		USkeletalMeshComponent* Mesh = HitCharacter->GetMesh();
+		AttachTarget = Mesh;
+
+		FHitResult MeshHit;
+		const FVector TraceEnd = Hit.ImpactPoint + GetActorForwardVector() * 150.f;
+
+		if (Mesh->LineTraceComponent(MeshHit, Hit.ImpactPoint, TraceEnd, FCollisionQueryParams()))
+		{
+			StickLocation = MeshHit.ImpactPoint;
+			BoneName = MeshHit.BoneName;
+		}
+		else
+		{
+			BoneName = Mesh->FindClosestBone(Hit.ImpactPoint);
+			StickLocation = Mesh->GetBoneLocation(BoneName);
+		}
+	}
+
+	SetActorLocation(StickLocation - GetActorForwardVector() * StickDistance);
+
+	if (AttachTarget)
+	{
+		AttachToComponent(AttachTarget, FAttachmentTransformRules::KeepWorldTransform, BoneName);
+	}
+
+	if (AActor* HitActor = Hit.GetActor())
+	{
+		HitActor->OnDestroyed.AddUniqueDynamic(this, &ThisClass::OnStuckActorDestroyed);
+	}
+
+	SetLifeSpan(StickLifeSpan);
+}
+
+void AWarrior_ProjectileBase::OnStuckActorDestroyed(AActor* DestroyedActor)
+{
+	Destroy();
 }
 
 

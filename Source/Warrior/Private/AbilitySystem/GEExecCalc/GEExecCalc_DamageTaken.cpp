@@ -46,6 +46,7 @@ void UGEExecCalc_DamageTaken::Execute_Implementation(const FGameplayEffectCustom
 	ExecutionParams.AttemptCalculateCapturedAttributeMagnitude(GetWarriorDamageCapture().AttackPowerDef, InEvalParams,SourceAttackPower);
 	
 	float BaseDamage = 0.f;
+	float ArrowShotDamage = 0.f;
 	int32 UsedLightAttackComboCount = 0;
 	int32 UsedHeavyAttackComboCount = 0;
 	
@@ -63,6 +64,11 @@ void UGEExecCalc_DamageTaken::Execute_Implementation(const FGameplayEffectCustom
 		{
 			UsedHeavyAttackComboCount = TagMagnitude.Value;
 		}
+		if (TagMagnitude.Key.MatchesTagExact(WarriorGameplayTags::Player_SetByCaller_AttackType_Arrow))
+		{
+			ArrowShotDamage = TagMagnitude.Value;
+		}
+		
 	}
 	
 	float TargetDefensePower = 0.f;
@@ -78,6 +84,10 @@ void UGEExecCalc_DamageTaken::Execute_Implementation(const FGameplayEffectCustom
 		const float DamageIncreasePercentHeavy = UsedHeavyAttackComboCount * 0.15 + 1.f;
 		BaseDamage *= DamageIncreasePercentHeavy;
 	}
+	if (ArrowShotDamage != 0.f)
+	{
+		BaseDamage = ArrowShotDamage;
+	}
 	
 	const float FinalDamageDone = BaseDamage * SourceAttackPower / TargetDefensePower;
 	
@@ -91,4 +101,7 @@ void UGEExecCalc_DamageTaken::Execute_Implementation(const FGameplayEffectCustom
 				)
 		);
 	}
+	
+	UE_LOG(LogTemp, Warning, TEXT("Base: %f, Attack: %f, Defense: %f, Final: %f"),
+	BaseDamage, SourceAttackPower, TargetDefensePower, FinalDamageDone);
 }

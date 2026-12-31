@@ -46,6 +46,12 @@ void UWarrior_Hero_GA_Aiming::InitAimingMovement()
 {
 	CachedDefaultMaxWalkSpeed = GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed;
 	GetHeroCharacterFromActorInfo()->GetCharacterMovement()->MaxWalkSpeed = AimingMaxWalkSpeed;
+	
+	if (APlayerCameraManager* CameraManager = GetHeroControllerFromActorInfo()->PlayerCameraManager)
+	{
+		CameraManager->ViewPitchMin = AimingPitchMin;
+		CameraManager->ViewPitchMax = AimingPitchMax;
+	}
 }
 
 void UWarrior_Hero_GA_Aiming::ResetAimingMovement()
@@ -63,6 +69,8 @@ void UWarrior_Hero_GA_Aiming::ResetAimingMovement()
 	
 		CameraManager->ViewYawMin = Defaults->ViewYawMin;
 		CameraManager->ViewYawMax = Defaults->ViewYawMax;
+		CameraManager->ViewPitchMin = Defaults->ViewPitchMin;
+		CameraManager->ViewPitchMax = Defaults->ViewPitchMax;
 	}
 }
 
@@ -109,8 +117,8 @@ void UWarrior_Hero_GA_Aiming::OnAimingTick(float DeltaTime)
 	if (!CameraManager) return;
 	
 	const float ActorYaw = GetHeroCharacterFromActorInfo()->GetActorRotation().Yaw;
-	CameraManager->ViewYawMin = ActorYaw - AimingYawLimit;
-	CameraManager->ViewYawMax = ActorYaw + AimingYawLimit;
+	CameraManager->ViewYawMin = ActorYaw - AimingYawLimitLeft;
+	CameraManager->ViewYawMax = ActorYaw + AimingYawLimitRight;
 }
 
 

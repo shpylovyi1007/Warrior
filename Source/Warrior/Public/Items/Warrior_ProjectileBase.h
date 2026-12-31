@@ -55,10 +55,24 @@ protected:
 	UFUNCTION(BlueprintImplementableEvent, meta = (DisplayName = "On Spawn Projectile Hit FX"))
 	void BP_OnSpawnProjectileHitFX(const FVector& HitLocation);
 	
+	//Arrow
+	UPROPERTY(EditDefaultsOnly, Category = "Projectile|Stick")
+	bool bStickOnHit = false; 
+
+	UPROPERTY(EditDefaultsOnly, Category = "Projectile|Stick")
+	float StickLifeSpan = 8.f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Projectile|Stick")
+	float StickDistance = 20.f;
 	
 private:
 	void HandleApplyProjectileDamage(AActor* InHitPawn, const FGameplayEventData& InEventData);
 	
 	UPROPERTY()
 	TArray<AActor*> OverlappedActors;
+	
+	void StickToTarget(const FHitResult& Hit);
+
+	UFUNCTION()
+	void OnStuckActorDestroyed(AActor* DestroyedActor);
 };

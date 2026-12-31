@@ -36,9 +36,18 @@ protected:
 	
 	UFUNCTION()
 	void OnAimingTick(float DeltaTime);
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+	float AimingPitchMin = -45.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
-	float AimingYawLimit = 80.f;
+	float AimingPitchMax = 45.f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+	float AimingYawLimitLeft = 80.f;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
+	float AimingYawLimitRight = 80.f;
  	
  	UPROPERTY(EditDefaultsOnly, Category = "Aiming")
  	TSubclassOf<UWarrior_WidgetBase> AimingWidgetClass;
